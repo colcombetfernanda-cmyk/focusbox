@@ -128,6 +128,7 @@ label.l{display:block;font-size:12px;color:var(--mut);margin:6px 2px;text-transf
 .splash .logobg{margin:0;width:100%}
 .wall .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or);border:1px solid var(--or);border-radius:20px;padding:2px 9px;margin-bottom:8px}
 .wall .ent{background:var(--card,#1a1a1a);border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px}
 .wall .ent b{font-size:16px}.wall .ent .mut{font-size:12px}
 .phone::before{content:'';position:absolute;left:0;right:0;top:0;height:124px;background:url('assets/fondo.jpg') center top/640px auto no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent);pointer-events:none}
 .bgimg>*:not(.logobg),.splash>*:not(.logobg){position:relative}
@@ -175,10 +176,12 @@ const LIB={
 'Cardio y máquinas':['Running','Sprint','Rowing','Ski erg','Assault bike','Echo bike','Bike erg','Double unders','Single unders'],
 'Core y accesorios':['Sit-ups','Abmat sit-ups','V-ups','Hollow hold','Plank','Side plank','GHD sit-ups','Back extensions','Hip extensions','Lunges','Walking lunges','Step-ups'],
 'Strongman y funcional':['Sandbag carry','Sandbag cleans','Sandbag over shoulder','Sled push','Sled pull','Yoke carry','Wall balls','Box carry','Tire flips']};
+const STAFF=[{id:1,name:'Prof. Aracelli 1',user:'aracelli1',email:'aracelli1@bfocusx.com',pass:'Focus26',mig:4},{id:2,name:'Prof. Nestor 1',user:'nestor1',email:'nestor1@bfocusx.com',pass:'Focus26',mig:4},{id:11,name:'Prof. Aracelli 2',user:'aracelli2',email:'aracelli2@bfocusx.com',pass:'Focus27',mig:4},{id:12,name:'Prof. Nestor 2',user:'nestor2',email:'nestor2@bfocusx.com',pass:'Focus27',mig:4}].map(t=>({...t,phone:'',role:'admin',active:true,fixed:true}));
+function ensureStaff(){const us=S.get('users',null);if(!us)return;let ch=false;STAFF.forEach(t=>{const u=us.find(x=>x.id===t.id);if(!u){us.push({...t});ch=true}else if((u.mig||0)<t.mig){if(t.mig>=3||u.pass==='coach123')Object.assign(u,{name:t.name,user:t.user,email:t.email,pass:t.pass});u.mig=t.mig;ch=true}});if(ch)S.set('users',us)}
 function seed(){
   if(users().some(u=>u.fixed)){if((S.get('ver')||0)<4){if(S.get('demo')===undefined)S.set('demo',false);S.set('ver',4)}return}
   Object.keys(localStorage).filter(k=>k.startsWith('bfx_')).forEach(k=>localStorage.removeItem(k));
-  S.set('users',[{id:1,name:'Prof. Mati',email:'mati@bfocusx.com',pass:'coach123',phone:'',role:'admin',active:true,fixed:true},{id:2,name:'Prof. Leo',email:'leo@bfocusx.com',pass:'coach123',phone:'',role:'admin',active:true,fixed:true},{id:3,name:'Fernanda Colcombet',email:'fernanda@gmail.com',pass:'alumno123',phone:'',role:'alumno',active:true,photo:'assets/perfil.jpg'}]);
+  S.set('users',[...STAFF.map(t=>({...t})),{id:3,name:'Fernanda Colcombet',email:'fernanda@gmail.com',pass:'alumno123',phone:'',role:'alumno',active:true,photo:'assets/perfil.jpg'}]);
   S.set('bookings',[]);S.set('wait',[]);S.set('notifs',[]);S.set('cfg',{});S.set('prs',[]);S.set('templates',[]);S.set('custom',[]);
   const mon=weekDates(0)[0];
   S.set('wods',{[K(mon,18)]:{title:'Strength + Conditioning',type:'AMRAP',blocks:{warm:'5 min de movilidad articular',str:'5 x 5 Thruster (peso moderado)',cond:'AMRAP 12 min:\n- 10 Burpees\n- 15 Wall Balls\n- 20 Sit-ups',cool:'Estiramientos generales'},rx:'Thruster 43/30 kg · Wall ball 9/6 kg',scaled:'Thruster 30/20 kg · Burpees sin salto',notes:'Mantené el ritmo constante.',hasSecret:true}});
@@ -193,7 +196,7 @@ const offers=k=>S.get('wait',[]).filter(w=>w.k===k&&w.st==='offered'&&w.until>Da
 const taken=k=>dummy(k)+realCount(k);
 const free=k=>Math.max(0,CAP-taken(k)-offers(k));
 const cfgOf=(d,h)=>S.get('cfg',{})[K(d,h)]||{};
-const teacher=(d,h)=>cfgOf(d,h).teacher||(h%2===0?'Prof. Mati':'Prof. Leo');
+const teacher=(d,h)=>{const t=cfgOf(d,h).teacher;return t&&t!=='Prof. Mati'?t:(h%2===0?STAFF[0].name:STAFF[1].name)};
 const isOn=(d,h)=>!cfgOf(d,h).off;
 const me=()=>uById(S.get('session'));
 const myBook=(uid,k)=>bookings().find(b=>b.u===uid&&b.k===k&&b.st==='confirmed');
@@ -302,7 +305,7 @@ function render(o={}){
 const V={};
 V.splash=()=>{setTimeout(()=>{if(st.scr==='splash')go(me()?'home':'login')},1800);return `<div class="splash"><div class="logobg" role="img" aria-label="B Focus X"></div><div style="font-weight:900;font-size:19px;font-style:italic;letter-spacing:.02em">ENTRENÁ. <span class="or">SUPERÁTE.</span></div><div class="load"><i></i></div></div>`};
 V.login=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><div style="margin:0 0 26px;font-weight:700;letter-spacing:.04em">TU BOX DE CROSSFIT</div>
-<div class="field"><span>👤</span><input id="em" placeholder="Nombre o alias" autocomplete="username"></div>
+<div class="field"><span>👤</span><input id="em" placeholder="Nombre o alias" autocomplete="username" autocapitalize="off" autocorrect="off"></div>
 <div class="field" id="pwf" style="display:none"><span>🔒</span><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><span data-a="eye" style="cursor:pointer;color:#bbb">👁</span></div>
 <div class="err" id="er"></div><button class="btn p" data-a="login">Iniciar sesión</button>
 <div class="row" style="gap:10px;color:#aaa;margin:18px 0"><hr style="flex:1;border-color:#333"> o <hr style="flex:1;border-color:#333"></div>
@@ -310,12 +313,12 @@ V.login=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-
 <button class="btn o" style="margin-top:12px;border-color:#666;color:#eee" data-a="go" data-s="staffLogin">🛡️ Acceso profes</button>
 <p style="margin-top:18px;font-size:14px">Entrená con B Focus X</p></div>`;
 V.staffLogin=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><div style="margin:0 0 4px;font-weight:700;letter-spacing:.04em">🛡️ ACCESO PROFES</div><p class="mut" style="font-size:13px;margin-bottom:22px">Portal exclusivo de profes: ingresá con tu usuario y contraseña para cargar los WOD de entrenamiento.</p>
-<div class="field"><span>👤</span><input id="sem" type="text" placeholder="Usuario (ej: Prof. Mati)" autocomplete="username" autocapitalize="off"></div>
+<div class="field"><span>👤</span><input id="sem" type="text" placeholder="Usuario" autocomplete="username" autocapitalize="off"></div>
 <div class="field"><span>🔒</span><input id="spw" type="password" placeholder="Contraseña" autocomplete="current-password"><span data-a="eye" data-t="spw" style="cursor:pointer;color:#bbb">👁</span></div>
 <div class="err" id="er"></div><button class="btn p" data-a="staffLogin">Ingresar</button>
 <p style="margin:18px 0;font-size:14px;cursor:pointer" data-a="go" data-s="forgot">¿Olvidaste tu contraseña?</p><button class="btn o" data-a="go" data-s="login">Volver</button></div>`;
 V.register=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><h2 style="margin:0 0 6px">Registrate</h2><p class="mut" style="font-size:14px;margin-bottom:18px">Solo con tu nombre o alias.</p><div class="field"><span>👤</span><input id="rn" placeholder="Nombre o alias" autocomplete="nickname" maxlength="40"></div><div class="err" id="er"></div><button class="btn p" data-a="register">Entrar</button><button class="btn o" style="margin-top:10px" data-a="go" data-s="login">Volver</button></div>`;
-V.forgot=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><h2 style="margin:0 0 12px">Recuperar acceso</h2><p style="margin-bottom:14px;font-size:15px;line-height:1.5">Los <b>alumnos</b> entran solo con su nombre o alias: no necesitan contraseña.</p><p class="mut" style="margin-bottom:22px;font-size:14px;line-height:1.5">Si sos <b>profe</b> y olvidaste tu contraseña, pedile al otro profe que la restablezca desde <b>Admin → Gestionar Usuarios</b>. Queda en <b>coach123</b> hasta que la cambies desde tu perfil.</p><button class="btn o" data-a="go" data-s="staffLogin">Volver</button></div>`;
+V.forgot=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><h2 style="margin:0 0 12px">Recuperar acceso</h2><p style="margin-bottom:14px;font-size:15px;line-height:1.5">Los <b>alumnos</b> entran solo con su nombre o alias: no necesitan contraseña.</p><p class="mut" style="margin-bottom:22px;font-size:14px;line-height:1.5">Si sos <b>profe</b> y olvidaste tu contraseña, pedile al otro profe que la restablezca desde <b>Admin → Gestionar Usuarios</b>. Vuelve a tu clave inicial hasta que la cambies desde tu perfil.</p><button class="btn o" data-a="go" data-s="staffLogin">Volver</button></div>`;
 
 function nextBooking(uid){
   const now=Date.now();return bookings().filter(b=>b.u===uid&&b.st==='confirmed'&&startOf(b.d,b.h).getTime()>now-3600000).sort((a,b)=>startOf(a.d,a.h)-startOf(b.d,b.h))[0]}
@@ -462,7 +465,7 @@ const A={
    if(!u.active)return er.textContent='Cuenta suspendida. Consultá en el box.';
    S.set('session',u.id);st.week=0;st.day=todayIdx();go('home')},
  staffLogin(){const q=$('#sem').value.trim().toLowerCase(),pw=$('#spw').value,er=$('#er');if(!q||!pw)return er.textContent='Ingresá tu usuario y contraseña.';
-   const nn=x=>x.name.toLowerCase().replace(/^prof\.?\s*/,''),u=users().find(x=>x.role==='admin'&&(x.email.toLowerCase()===q||x.name.toLowerCase()===q||nn(x)===q));
+   const nn=x=>x.name.toLowerCase().replace(/^prof\.?\s*/,''),u=users().find(x=>x.role==='admin'&&(x.email.toLowerCase()===q||(x.user||'').toLowerCase()===q||x.name.toLowerCase()===q||nn(x)===q||nn(x).replace(/\s/g,'')===q.replace(/\s/g,'')));
    if(!u||u.pass!==pw)return er.textContent='Usuario o contraseña incorrectos.';
    S.set('session',u.id);st.week=0;st.day=todayIdx();go('home')},
  register(){const n=$('#rn').value.trim(),er=$('#er');if(n.length<2)return er.textContent='Escribí tu nombre o alias (mín. 2 letras).';if(users().some(u=>u.name.toLowerCase()===n.toLowerCase()||(u.email&&u.email.toLowerCase()===n.toLowerCase())))return er.textContent='Ese nombre o alias ya existe. Probá con otro o ingresá desde Iniciar sesión.';const us=users(),u={id:Date.now(),name:n,email:'',phone:'',pass:'',role:'alumno',active:true,photo:''};us.push(u);S.set('users',us);S.set('session',u.id);st.week=0;st.day=todayIdx();go('home')},
@@ -543,7 +546,7 @@ const A={
  perm(){if(!window.Notification)return;Notification.requestPermission().then(()=>render()).catch(()=>{})},
  demo(){S.set('demo',!S.get('demo',false));render()},
  flt(e){st.p.f={...(st.p.f||{}),[e.k]:$(`[data-a=flt][data-k="${e.k}"]`).value};render()},
- resetPw(e){const x=uById(+e.id);if(!x||x.id===S.get('session'))return;const adm=x.role==='admin';if(!confirm(adm?`Restablecer la contraseña de ${x.name} a "coach123"?`:`Quitar la contraseña de ${x.name}? Entrará solo con su nombre o alias.`))return;const us=users(),t=us.find(y=>y.id===x.id);t.pass=adm?'coach123':'';S.set('users',us);toast(adm?'Clave restablecida a coach123':'Contraseña quitada');render()}
+ resetPw(e){const x=uById(+e.id);if(!x||x.id===S.get('session'))return;const adm=x.role==='admin';if(!confirm(adm?`Restablecer la contraseña de ${x.name} a su clave inicial?`:`Quitar la contraseña de ${x.name}? Entrará solo con su nombre o alias.`))return;const us=users(),t=us.find(y=>y.id===x.id);t.pass=adm?((STAFF.find(z=>z.id===x.id)||{}).pass||'coach123'):'';S.set('users',us);toast(adm?'Clave restablecida a la inicial':'Contraseña quitada');render()}
 };
 const stack=[];
 function history_back(){const b=stack.pop();b?(st.scr=b.scr,st.p=b.p,render()):go('home')}
@@ -556,7 +559,7 @@ setInterval(()=>{sweep();if(['classes','home'].includes(st.scr)&&!$('#modal'))re
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){if(st.scr==='login')A.login();else if(st.scr==='register')A.register();else if(st.scr==='staffLogin')A.staffLogin()}});
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('change',e=>{if(e.target.id!=='rf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(j.app!=='bfocusx'||!j.data||!j.data.bfx_users)throw 0;if(!confirm('Esto reemplaza los datos actuales por los de la copia. ¿Continuar?'))return;const ses=localStorage.getItem('bfx_session');Object.keys(localStorage).filter(k=>k.startsWith('bfx_')).forEach(k=>localStorage.removeItem(k));Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('bfx_'))localStorage.setItem(k,v)});if(ses)localStorage.setItem('bfx_session',ses);BK.save();toast('Copia restaurada ✓');setTimeout(()=>location.reload(),700)}catch{toast('Ese archivo no es una copia válida',1)}};fr.readAsText(e.target.files[0])});
-(async()=>{try{await Promise.race([BK.init().then(()=>CL.syncAll()),new Promise(r=>setTimeout(r,CL.on()?5000:1500))])}catch{}BK.ready=true;seed();render();CL.start();if(CL.on())CL.syncAll()})();
+(async()=>{try{await Promise.race([BK.init().then(()=>CL.syncAll()),new Promise(r=>setTimeout(r,CL.on()?5000:1500))])}catch{}BK.ready=true;seed();ensureStaff();render();CL.start();if(CL.on())CL.syncAll()})();
 </script>
 </body>
 </html>

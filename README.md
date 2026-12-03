@@ -32,18 +32,22 @@ Para mejor calidad, reemplazá `hero.jpg` y `perfil.jpg` por las fotos originale
 
 ## Cuentas de prueba
 
-| Rol | Cómo entra | Datos |
+| Rol | Cómo entra | Usuario |
 |---|---|---|
-| Profe (administrador fijo) | **Acceso profes** | Usuario `Prof. Mati` (o `mati`, o `mati@bfocusx.com`) / `coach123` |
-| Profe (administrador fijo) | **Acceso profes** | Usuario `Prof. Leo` (o `leo`, o `leo@bfocusx.com`) / `coach123` |
+| Profe 1 | **Acceso profes** | `Aracelli1` |
+| Profe 2 | **Acceso profes** | `Nestor1` |
+| Profe 3 | **Acceso profes** | `Aracelli2` |
+| Profe 4 | **Acceso profes** | `Nestor2` |
 | Alumna de ejemplo | Login de alumnos | `Fernanda Colcombet` / `alumno123` |
+
+Cada profe tiene su propia contraseña inicial, entregada por separado (no se publica en este archivo). Cada uno puede cambiarla en su perfil. Se entra desde cualquier celular Android o iPhone abriendo el link de la app en el navegador; en iPhone (Safari → Compartir → *Agregar a pantalla de inicio*) y en Android (Chrome → ⋮ → *Instalar app*) se puede instalar como app.
 
 **Cómo funcionan los accesos**
 
 - **Alumnos:** se registran solo con **nombre o alias** y el botón **Entrar** (también con Enter). El alias debe ser único. Después entran con ese mismo nombre, sin contraseña. Si el profe o el propio alumno le puso una contraseña, la app la pide.
 - **Profes:** entran por el botón **🛡️ Acceso profes** (portal aparte de los alumnos) con **usuario y contraseña**. Si intentan entrar por el login de alumnos, la app los redirige.
-- Hay **dos administradores fijos** (Prof. Mati y Prof. Leo). No se pueden crear, borrar ni renombrar desde la app, y nadie puede ascender a administrador.
-- Si un profe olvida su contraseña, el otro la restablece en *Admin → Gestionar Usuarios* (queda en `coach123` hasta que la cambie en su perfil).
+- Hay **cuatro administradores fijos** (los 4 profes). No se pueden crear, borrar ni renombrar desde la app, y nadie puede ascender a administrador.
+- Si un profe olvida su contraseña, otro profe la restablece en *Admin → Gestionar Usuarios* (vuelve a su clave inicial hasta que la cambie en su perfil).
 
 ## Apartado de profes: armar las clases
 
