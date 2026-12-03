@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="B Focus X">
+<title>B Focus X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+/* ====== IMÁGENES (carpeta assets/ junto a este index.html) ======
+   assets/fondo.jpg  -> tu imagen de fondo con el logo, SIN modificar (splash, login, registro y acceso profes)
+   assets/logo.png   -> logo recortado (cabecera de la pantalla de inicio)
+   assets/hero.jpg   -> foto de la atleta (inicio del alumno)
+   assets/perfil.jpg -> foto de perfil de ejemplo
+   assets/wod.jpg    -> (opcional) cabecera de la pantalla WOD
+*/
+:root{
+  --bg:#0d0d0d; --card:#1a1a1a; --card2:#222; --line:#2c2c2c;
+  --or:#f47b0b; --or2:#ff8a1f; --tx:#fff; --mut:#a8a8a8; --ok:#3ddc84; --bad:#ff4d4d;
+  --img-hero:url('assets/hero.jpg'); --img-gym:url('assets/gym.jpg'); --img-wod:url('assets/wod.jpg'); --img-perfil:url('assets/perfil.jpg');
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050505;color:var(--tx);font-family:'Roboto',system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+button,input,select,textarea{font-family:inherit;color:inherit}
+.phone{width:100%;max-width:430px;height:100dvh;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:600px){.phone{height:min(880px,96dvh);border-radius:44px;border:2px solid #333;box-shadow:0 0 0 6px #111,0 30px 80px #000}}
+#screen{flex:1;overflow-y:auto;overflow-x:hidden;animation:fade .25s ease}
+#screen::-webkit-scrollbar{width:0}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pad{padding:16px}
+h1,h2,h3{font-weight:700}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.top h2{font-size:18px;flex:1;text-align:center}
+.ib{background:none;border:0;font-size:24px;width:40px;height:40px;cursor:pointer;color:var(--tx);position:relative}
+.ib .dot{position:absolute;top:4px;right:2px;background:var(--or);color:#000;border-radius:10px;font-size:11px;font-weight:700;padding:1px 6px}
+/* logo */
+.logo{display:inline-block;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:900;line-height:1;position:relative;padding:.62em 0}
+.logo .row{display:flex;align-items:center;letter-spacing:.01em}
+.logo .f{color:var(--or);text-shadow:0 .04em 0 #a84f00,0 .08em .12em #0008}
+.logo .ol{position:relative;display:inline-block;width:.86em;height:.86em;margin:0 .02em}
+.logo .ol svg{width:100%;height:100%;overflow:visible}
+.logo .b,.logo .x{position:absolute;left:50%;transform:translateX(-50%);color:#fff;font-size:.78em;text-shadow:0 .05em 0 #888,0 .1em .12em #0008}
+.logo .b{top:-.85em}.logo .x{bottom:-.85em}
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.list .it .ico{color:var(--or)}.lg{display:block;margin:0 auto;height:auto}
+.btn{width:100%;border:0;border-radius:10px;padding:15px;font-weight:700;font-size:16px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;transition:.15s}
+.btn.p{background:var(--or);color:#111}.btn.p:active{transform:scale(.98);background:var(--or2)}
+.btn.o{background:transparent;border:2px solid var(--or);color:#fff}
+.btn.s{padding:9px 14px;font-size:13px;width:auto;border-radius:8px}
+.btn.d{background:#2a1212;color:var(--bad);border:1px solid #4a1b1b}
+.btn:disabled{opacity:.4}
+.field{display:flex;align-items:center;gap:10px;background:#161616;border:1px solid #333;border-radius:10px;padding:0 14px;margin-bottom:12px}
+.field input,.field select,.field textarea{flex:1;background:none;border:0;outline:0;padding:15px 0;font-size:15px}
+.field select option{background:#222}
+.field.ta{align-items:flex-start}.field textarea{min-height:74px;resize:vertical}
+.field:focus-within{border-color:var(--or)}
+label.l{display:block;font-size:12px;color:var(--mut);margin:6px 2px;text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;font-weight:500;font-size:14px;color:#fff}
+.tile .ic{display:block;font-size:30px;color:var(--or);margin-bottom:6px}
+.tile.big{padding:22px 10px;font-size:17px}.tile.big .ic{font-size:44px}
+.tile:active{background:var(--card2)}
+.num{font-size:34px;font-weight:700}
+.mut{color:var(--mut)}.or{color:var(--or)}
+.nav{display:flex;border-top:1px solid #222;background:#0b0b0b;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+.nav button{flex:1;background:none;border:0;color:#bbb;font-size:11px;padding:6px 0;cursor:pointer}
+.nav button .i{display:block;font-size:24px;margin-bottom:2px}
+.nav button.on{color:var(--or)}
+/* hero */
+.hero{height:320px;background:linear-gradient(to top,#0d0d0d 4%,#0d0d0d00 65%),linear-gradient(#0d0d0dd0,#0d0d0d00 32%),var(--img-hero) center top/cover,radial-gradient(circle at 70% 30%,#3a2a20,#0d0d0d);position:relative}
+.hero .hi{position:absolute;left:16px;bottom:62px}
+.hero .hi h1{font-size:26px;font-weight:900}
+.next{margin:-52px 14px 12px;position:relative;background:#171717ee;border:1px solid #333;border-radius:14px;padding:12px}
+/* day tabs */
+.days{display:flex;gap:2px;background:var(--card);border-radius:12px;padding:5px;margin:0 14px 12px}
+.days button{flex:1;background:none;border:0;border-radius:8px;padding:7px 0;color:#ddd;font-size:13px;cursor:pointer}
+.days button b{display:block;font-size:14px}.days button.on{background:var(--or);color:#111}
+.slot{display:flex;align-items:center;background:var(--card);border:1px solid #262626;border-radius:10px;padding:13px 15px;margin:0 14px 8px;cursor:pointer}
+.slot .t{font-weight:700;font-size:17px}.slot .p{font-size:13px;color:#ccc}
+.slot .m{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.pill{border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;background:#333;color:#ddd}
+.pill.or{background:var(--or);color:#111}.pill.ok{background:#14331f;color:var(--ok)}.pill.bad{background:#3a1515;color:var(--bad)}
+.slot.off{opacity:.4}
+/* wod */
+.bl{margin-bottom:16px}.bl h3{color:var(--or);font-size:18px;display:flex;gap:8px;align-items:center}.bl h3:before{content:'»';font-size:26px;line-height:1}
+.bl pre{font-family:inherit;white-space:pre-wrap;margin:4px 0 0 28px;color:#e8e8e8;font-size:14.5px;line-height:1.5}
+.surprise{border:2px solid var(--or);border-radius:10px;color:var(--or);font-weight:700;text-align:center;padding:12px;margin:14px 0;background:#f47b0b12;text-transform:uppercase;font-size:14px}
+.secret{border:2px dashed var(--or);border-radius:12px;padding:12px;margin:12px 0;background:#f47b0b10}
+.wodhero{height:130px;margin:-0px;background:linear-gradient(to top,#0d0d0d,#0d0d0d55),var(--img-wod) center/cover,#151515}
+.bars{display:flex;align-items:flex-end;gap:14px;height:90px;padding:0 8px}
+.bars div{flex:1;background:linear-gradient(var(--or2),var(--or));border-radius:3px 3px 0 0;min-height:3px;position:relative}
+.bars span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:12px;color:#ccc}
+.list a,.list .it{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:15px}
+.list .it .go{margin-left:auto;color:#aaa}
+.av{width:116px;height:116px;border-radius:50%;border:3px solid var(--or);margin:0 auto 10px;background:var(--img-perfil) center/cover,#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;position:relative;overflow:hidden}
+.bgimg{background:linear-gradient(#0d0d0dcc,#0d0d0df0),var(--img-gym) center/cover,#0d0d0d}
+.modal{position:absolute;inset:0;background:#000b;z-index:50;display:flex;align-items:flex-end;animation:fade .2s}
+.modal>div{background:#181818;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:88%;overflow:auto;border-top:2px solid var(--or)}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:#fff;color:#111;font-weight:700;padding:12px 14px;border-radius:10px;z-index:99;animation:fade .2s}
+.toast.err{background:var(--bad);color:#fff}
+.sw{appearance:none;width:44px;height:26px;border-radius:13px;background:#444;position:relative;cursor:pointer;flex:none}
+.sw:checked{background:var(--or)}.sw:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw:checked:after{left:21px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px}.chips::-webkit-scrollbar{height:0}
+.chip{flex:none;border:1px solid #444;border-radius:20px;padding:7px 13px;font-size:13px;background:none;cursor:pointer;color:#ddd}.chip.on{background:var(--or);color:#111;border-color:var(--or);font-weight:700}
+.sec{padding:0 14px}.sec h3{margin:12px 0 8px;font-size:16px}
+.err{color:var(--bad);font-size:13px;margin-bottom:8px}
+.splash{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:linear-gradient(#0d0d0d99,#0d0d0dee),var(--img-gym) center/cover,#0d0d0d}
+.load{width:60%;height:4px;background:#333;border-radius:3px;overflow:hidden}.load i{display:block;height:100%;width:0;background:var(--or);animation:ld 1.6s forwards}
+@keyframes ld{to{width:100%}}
+.field input,.field select,.field textarea{font-size:16px}
+.pill{display:inline-block}
+:root{--img-gym:url('assets/fondo.jpg')}
+.bgimg,.splash{position:relative;overflow:hidden;background:#0d0d0d}
+.bgimg::before,.splash::before{content:'';position:absolute;left:50%;top:0;width:190%;aspect-ratio:1272/785;transform:translateX(-50%);background:url('assets/fondo.jpg') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(#000 64%,transparent 100%);mask-image:linear-gradient(#000 64%,transparent 100%);pointer-events:none}
+.logobg{height:0;padding-top:105%;margin:0 -24px}
+.splash{justify-content:flex-start;gap:26px}
+.splash .logobg{margin:0;width:100%}
+.wall .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or);border:1px solid var(--or);border-radius:20px;padding:2px 9px;margin-bottom:8px}
+.wall .ent{background:var(--card,#1a1a1a);border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.wall .ent b{font-size:16px}.wall .ent .mut{font-size:12px}
+.phone::before{content:'';position:absolute;left:0;right:0;top:0;height:124px;background:url('assets/fondo.jpg') center top/640px auto no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent);pointer-events:none}
+.bgimg>*:not(.logobg),.splash>*:not(.logobg){position:relative}
+#screen{position:relative;z-index:1}
+.top{background:rgba(13,13,13,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav{position:relative;z-index:2;background:rgba(11,11,11,.92)}
+</style>
+</head>
+<body>
+<div class="phone"><div id="screen"></div><div id="navwrap"></div></div>
+
+<script src="config.js"></script>
+<script>
+/* ================= UTILIDADES ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={get(k,d){try{const v=localStorage.getItem('bfx_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('bfx_'+k,JSON.stringify(v));try{BK.sched()}catch{}try{CL.dirty(k)}catch{}return true}catch(e){try{toast('No hay espacio de almacenamiento. Probá con una foto más chica.',1)}catch{}return false}}};
+const DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],DF=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dm=s=>{const d=pd(s);return d.getDate()+'/'+(d.getMonth()+1)};
+const HH=h=>String(h).padStart(2,'0')+':00';
+const K=(d,h)=>d+'|'+h;
+const CAP=10,HOURS=[8,9,10,11,12,13,14,15,16,17,18,19,20,21];
+const BLOCKS={warm:'Entrada en Calor',mob:'Mobility',str:'Fuerza',skill:'Skill / Técnica',cond:'Conditioning',wod:'WOD',cool:'Vuelta a la Calma'};
+const WODTYPES=['AMRAP','EMOM','For Time','Tabata','Chipper','Rounds for Time','Intervals','Strength','Benchmark WOD','Hero WOD','Open WOD','Personalizado'];
+function weekDates(off=0){const t=new Date();t.setHours(0,0,0,0);const w=t.getDay();if(w===6)t.setDate(t.getDate()+2);else if(w===0)t.setDate(t.getDate()+1);else t.setDate(t.getDate()-(w-1));t.setDate(t.getDate()+7*off);return [0,1,2,3,4].map(i=>{const d=new Date(t);d.setDate(t.getDate()+i);return iso(d)})}
+const startOf=(d,h)=>{const x=pd(d);x.setHours(h,0,0,0);return x};
+const canAct=(d,h)=>Date.now()<=startOf(d,h).getTime()-15*60000;
+const todayOrFirst=()=>{const w=weekDates(0),t=iso(new Date());return w.includes(t)?t:w[0]};
+const todayIdx=()=>weekDates(0).indexOf(todayOrFirst());
+function resizeImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=320,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>cb(null);im.src=r.result};r.onerror=()=>cb(null);r.readAsDataURL(file)}
+function meta(c,n,x){
+  const mv=/running|sprint|rowing|ski erg|bike|unders/i.test(n)?'Cardio':/sit-ups|v-ups|hollow|plank|toes to bar|knee raises|ghd|back extensions|hip extensions/i.test(n)?'Core':/carry|sled|yoke|tire|sandbag over/i.test(n)?'Transporte':/clean|snatch|jerk|thruster/i.test(n)?'Olímpico':/squat|lunge|step-ups|wall balls|box jumps|burpees|pistol/i.test(n)?'Sentadilla / salto':/deadlift|swing|high pull/i.test(n)?'Bisagra':/pull-ups|chest to bar|muscle up|rope|row/i.test(n)?'Tracción':/push|press|dips|handstand|shoulder to overhead/i.test(n)?'Empuje':'Funcional';
+  const mu=({'Cardio':'Cardio','Core':'Core','Sentadilla / salto':'Tren inferior','Bisagra':'Tren inferior','Tracción':'Tren superior','Empuje':'Tren superior'})[mv]||'Cuerpo completo';
+  const eq=/muscle ups/i.test(n)?(/ring/i.test(n)?'Anillas':'Barra de dominadas'):/pull-ups|chest to bar|toes to bar|knee raises/i.test(n)?'Barra de dominadas':/rope/i.test(n)?'Soga de trepa':/box (jumps|carry)|step-ups/i.test(n)?'Cajón':/kettlebell|swing|goblet/i.test(n)?'Kettlebell':/dumbbell|farmer|suitcase/i.test(n)?'Mancuernas':/rowing/i.test(n)?'Remo':/ski erg/i.test(n)?'Ski erg':/bike/i.test(n)?'Bicicleta':/unders/i.test(n)?'Soga de saltar':/sandbag/i.test(n)?'Sandbag':/sled/i.test(n)?'Trineo':/yoke/i.test(n)?'Yugo':/tire/i.test(n)?'Neumático':/wall balls/i.test(n)?'Wall ball':/ghd/i.test(n)?'GHD':c==='Weightlifting'?'Barra y discos':'Peso corporal';
+  const lvl=x?.lvl||(/muscle up|snatch|handstand walk|legless|pistol|overhead squat|jerk|squat clean|yoke|american swing/i.test(n)?'Avanzado':/push-ups|plank|sit-ups|running|goblet|step-ups|lunges|knee raises|single unders|rowing|farmer|suitcase|kettlebell swing|russian swing|wall balls|box jumps|back extensions|hip extensions|v-ups|hollow|sprint|sled|carry/i.test(n)?'Principiante':'Intermedio');
+  return {lvl,eq,mu,mv}}
+
+/* ================= DATOS ================= */
+const LIB={
+'Gimnásticos':['Pull-ups','Chest to bar','Bar muscle ups','Ring muscle ups','Toes to bar','Knee raises','Handstand push-ups','Handstand walk','Handstand hold','Push-ups','Dips','Rope climbs','Rope climb legless','Pistol squats','Burpees','Box jumps'],
+'Weightlifting':['Clean','Power clean','Squat clean','Hang clean','Snatch','Power snatch','Hang snatch','Split jerk','Push jerk','Push press','Strict press','Deadlift','Sumo deadlift high pull','Thrusters','Front squat','Back squat','Overhead squat','Romanian deadlift'],
+'Kettlebells y mancuernas':['Kettlebell swing','Russian swing','American swing','Goblet squat','Dumbbell snatch','Dumbbell clean','Dumbbell thruster','Dumbbell shoulder to overhead','Dumbbell lunges','Farmer carry','Suitcase carry'],
+'Cardio y máquinas':['Running','Sprint','Rowing','Ski erg','Assault bike','Echo bike','Bike erg','Double unders','Single unders'],
+'Core y accesorios':['Sit-ups','Abmat sit-ups','V-ups','Hollow hold','Plank','Side plank','GHD sit-ups','Back extensions','Hip extensions','Lunges','Walking lunges','Step-ups'],
+'Strongman y funcional':['Sandbag carry','Sandbag cleans','Sandbag over shoulder','Sled push','Sled pull','Yoke carry','Wall balls','Box carry','Tire flips']};
+function seed(){
+  if(users().some(u=>u.fixed)){if((S.get('ver')||0)<4){if(S.get('demo')===undefined)S.set('demo',false);S.set('ver',4)}return}
+  Object.keys(localStorage).filter(k=>k.startsWith('bfx_')).forEach(k=>localStorage.removeItem(k));
+  S.set('users',[{id:1,name:'Prof. Mati',email:'mati@bfocusx.com',pass:'coach123',phone:'',role:'admin',active:true,fixed:true},{id:2,name:'Prof. Leo',email:'leo@bfocusx.com',pass:'coach123',phone:'',role:'admin',active:true,fixed:true},{id:3,name:'Fernanda Colcombet',email:'fernanda@gmail.com',pass:'alumno123',phone:'',role:'alumno',active:true,photo:'assets/perfil.jpg'}]);
+  S.set('bookings',[]);S.set('wait',[]);S.set('notifs',[]);S.set('cfg',{});S.set('prs',[]);S.set('templates',[]);S.set('custom',[]);
+  const mon=weekDates(0)[0];
+  S.set('wods',{[K(mon,18)]:{title:'Strength + Conditioning',type:'AMRAP',blocks:{warm:'5 min de movilidad articular',str:'5 x 5 Thruster (peso moderado)',cond:'AMRAP 12 min:\n- 10 Burpees\n- 15 Wall Balls\n- 20 Sit-ups',cool:'Estiramientos generales'},rx:'Thruster 43/30 kg · Wall ball 9/6 kg',scaled:'Thruster 30/20 kg · Burpees sin salto',notes:'Mantené el ritmo constante.',hasSecret:true}});
+  S.set('secrets',{[K(mon,18)]:{name:'Bear complex finisher',detail:'Al sonar el cierre del AMRAP: 1 ronda de Bear Complex con barra vacía o 20 kg.',priv:'Demostrar 2 veces antes de ejecutar. Explicar el orden de movimientos.',safety:'Escalar con mancuernas. Parar ante dolor lumbar.'}});
+  S.set('ver',4);S.set('demo',false);
+}
+const dummy=k=>{if(!S.get('demo',false))return 0;let n=0;for(const c of k)n=(n*31+c.charCodeAt(0))>>>0;return [0,0,1,2,3,4,6,8,9,10][n%10]};
+const users=()=>S.get('users',[]),uById=id=>users().find(u=>u.id===id);
+const bookings=()=>S.get('bookings',[]);
+const realCount=k=>bookings().filter(b=>b.k===k&&b.st==='confirmed').length;
+const offers=k=>S.get('wait',[]).filter(w=>w.k===k&&w.st==='offered'&&w.until>Date.now()).length;
+const taken=k=>dummy(k)+realCount(k);
+const free=k=>Math.max(0,CAP-taken(k)-offers(k));
+const cfgOf=(d,h)=>S.get('cfg',{})[K(d,h)]||{};
+const teacher=(d,h)=>cfgOf(d,h).teacher||(h%2===0?'Prof. Mati':'Prof. Leo');
+const isOn=(d,h)=>!cfgOf(d,h).off;
+const me=()=>uById(S.get('session'));
+const myBook=(uid,k)=>bookings().find(b=>b.u===uid&&b.k===k&&b.st==='confirmed');
+function notif(uid,text,extra={}){const n=S.get('notifs',[]);n.unshift({id:Date.now()+Math.random(),u:uid,text,ts:Date.now(),read:false,...extra});S.set('notifs',n.slice(0,200));try{if(uid===S.get('session')&&window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification('B Focus X',{body:text,icon:'assets/icon-192.png'})}catch{}}
+function notifyBooked(k,text){bookings().filter(b=>b.k===k&&b.st==='confirmed').forEach(b=>notif(b.u,text))}
+function closeSlot(d,h){const k=K(d,h),lab=`${DF[pd(d).getDay()]} ${dm(d)} · ${HH(h)}`,b=bookings();b.forEach(r=>{if(r.k===k&&r.st==='confirmed'){r.st='cancelled';notif(r.u,`Clase cancelada por el box: ${lab}.`)}});S.set('bookings',b);const w=S.get('wait',[]);w.forEach(x=>{if(x.k===k&&['waiting','offered'].includes(x.st))x.st='cancelled'});S.set('wait',w)}
+function wodOf(k){return S.get('wods',{})[k]||{title:'Entrenamiento por publicar',type:'—',blocks:{},rx:'',scaled:'',notes:'',hasSecret:false,_default:true}}
+
+/* "Servidor" local: toda regla se valida acá, no en la UI */
+function book(uid,d,h){
+  const k=K(d,h);
+  if(!isOn(d,h))return 'Horario no disponible.';
+  if(!canAct(d,h))return 'Ya no se puede reservar: cierra 15 min antes del inicio.';
+  if(myBook(uid,k))return 'Ya tenés reserva en este horario.';
+  if(free(k)<=0)return 'Clase completa.';
+  const b=bookings();b.push({id:Date.now(),u:uid,k,d,h,st:'confirmed',att:false,ts:Date.now()});S.set('bookings',b);
+  notif(uid,`Reserva confirmada: ${DF[pd(d).getDay()]} ${dm(d)} · ${HH(h)}`);return null}
+function cancel(uid,d,h){
+  const k=K(d,h);const b=bookings();const x=b.find(y=>y.u===uid&&y.k===k&&y.st==='confirmed');
+  if(!x)return 'No hay reserva.';if(!canAct(d,h))return 'Ya no se puede cancelar (menos de 15 min).';
+  x.st='cancelled';S.set('bookings',b);notif(uid,`Cancelación confirmada: ${dm(d)} · ${HH(h)}`);offerNext(k);return null}
+function offerNext(k){
+  const w=S.get('wait',[]);if(CAP-taken(k)-offers(k)<=0)return;
+  const n=w.find(x=>x.k===k&&x.st==='waiting');if(!n)return;
+  n.st='offered';n.until=Date.now()+10*60000;S.set('wait',w);
+  notif(n.u,`¡Se liberó un lugar! ${dm(n.k.split('|')[0])} · ${HH(+n.k.split('|')[1])}. Confirmalo en 10 min.`,{offer:n.k})}
+function reminders(){const uid=S.get('session');if(!uid)return;const pf=S.get('pref',{})[uid]||{h2:true,m30:true},bs=bookings(),now=Date.now();let ch=false;
+  const fmt=m=>m>=90?Math.round(m/60)+' horas':Math.max(1,Math.round(m))+' minutos';
+  bs.forEach(b=>{if(b.u!==uid||b.st!=='confirmed')return;const m=(startOf(b.d,b.h)-now)/60000;if(m<=0)return;
+    if(m<=30&&!b.n30){b.n30=1;b.n2=1;ch=true;if(pf.m30)notif(uid,`Recordatorio: tu clase de las ${HH(b.h)} empieza en ${fmt(m)}.`)}
+    else if(m<=120&&m>30&&!b.n2){b.n2=1;ch=true;if(pf.h2)notif(uid,`Recordatorio: tu clase de las ${HH(b.h)} empieza en ${fmt(m)}.`)}});
+  if(ch)S.set('bookings',bs)}
+function sweep(){reminders();const w=S.get('wait',[]);let ch=false;w.forEach(x=>{if(x.st==='offered'&&x.until<=Date.now()){x.st='expired';ch=true}});if(ch){S.set('wait',w);[...new Set(w.map(x=>x.k))].forEach(offerNext)}}
+
+/* ================= UI ================= */
+const IC={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h2M8 18h2M12 18h2"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a7 7 0 0 1 4 6"/>',dumb:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',chart:'<path d="M5 21V11M12 21V4M19 21v-7"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6 5 7 8M12 8c2-4 6-3 5 0"/>',pencil:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M9 12h10"/>',chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',list:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'};
+const EM={'🏠':'home','📅':'cal','🗓':'cal','🏆':'trophy','👤':'user','👥':'users','🏋':'dumb','📊':'chart','📈':'chart','🔔':'bell','☰':'menu','‹':'chevL','›':'chevR','⚙':'gear','🔒':'lock','🎁':'gift','✏':'pencil','📝':'pencil','↪':'logout','🛡':'shield','📋':'list','🔎':'search','⏰':'clock','👁':'eye','▶':'play','📁':''};
+const svg=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const emo=h=>h.replace(new RegExp('('+Object.keys(EM).join('|')+')\\uFE0F?','g'),(m,k)=>EM[k]?svg(EM[k]):'');
+const logo=(fs=40)=>`<img class="lg" src="assets/logo.png" alt="B Focus X" style="width:${Math.round(fs*5)}px;max-width:80%">`;
+let st={scr:'splash',day:todayIdx(),week:0,tab:'',p:{}};
+const role=()=>me()?.role;
+let go=(scr,p={})=>{closeModal();st.scr=scr;st.p=p;render()};
+const BK={db:null,t:0,ready:false,
+ open(){return new Promise(r=>{try{const q=indexedDB.open('bfocusx',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch{r(null)}})},
+ snap(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('bfx_')&&k!=='bfx_session')o[k]=localStorage.getItem(k)}}catch{}return o},
+ sched(){clearTimeout(this.t);this.t=setTimeout(()=>this.save(),300)},
+ save(){if(!this.db)return;try{this.db.transaction('kv','readwrite').objectStore('kv').put(this.snap(),'snap')}catch{}},
+ load(){return new Promise(r=>{if(!this.db)return r(null);try{const q=this.db.transaction('kv').objectStore('kv').get('snap');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch{r(null)}})},
+ async init(){this.db=await this.open();if(!this.db||this.ready)return;
+  let has=false;try{has=!!localStorage.getItem('bfx_users')}catch{}
+  if(!has){const sn=await this.load();if(!this.ready&&sn&&sn.bfx_users){try{Object.entries(sn).forEach(([k,v])=>localStorage.setItem(k,v))}catch{}}}else this.save();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch{}},
+ json(){return JSON.stringify({app:'bfocusx',v:1,at:new Date().toISOString(),data:this.snap()})}};
+window.addEventListener('pagehide',()=>BK.save());
+const CL={c:window.BFX_CLOUD||{},st:'off',busy:false,q:new Set(),t:0,
+ gs(){return !!this.c.script},on(){return this.gs()||!!(this.c.url&&this.c.key)},
+ async gsr(q,body){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);try{const t=encodeURIComponent(this.c.token||'');const r=body?await fetch(this.c.script,{method:'POST',body:JSON.stringify({...body,token:this.c.token||''}),headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ac.signal}):await fetch(this.c.script+'?'+q+'&token='+t,{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j&&j.error)throw new Error(j.error);return j}finally{clearTimeout(tm)}},
+ keys(){const k=['users','bookings','wait','notifs','cfg','wods','prs','templates','custom','pref'];if(role()==='admin')k.push('secrets');return k},
+ async api(path,o={}){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000),h={apikey:this.c.key,'Content-Type':'application/json',...(o.h||{})};if(/^eyJ/.test(this.c.key))h.Authorization='Bearer '+this.c.key;
+  try{const r=await fetch(this.c.url.replace(/\/$/,'')+'/rest/v1/'+path,{...o,headers:h,signal:ac.signal});if(!r.ok&&r.status!==409)throw new Error('HTTP '+r.status);return r}finally{clearTimeout(tm)}},
+ async pull(k){if(this.gs())return await this.gsr('action=get&key='+encodeURIComponent(k));const a=await(await this.api('kv?select=value,rev&key=eq.'+k)).json();return a[0]||null},
+ async push(k,v,rev){if(this.gs()){const j=await this.gsr('',{action:'push',key:k,value:v,rev:rev==null?null:rev});return j&&j.ok?{rev:j.rev}:null}if(rev==null){const r=await this.api('kv',{method:'POST',h:{Prefer:'return=representation'},body:JSON.stringify({key:k,value:v,rev:1})});return r.status===409?null:{rev:1}}
+  const a=await(await this.api('kv?key=eq.'+k+'&rev=eq.'+rev,{method:'PATCH',h:{Prefer:'return=representation'},body:JSON.stringify({value:v,rev:rev+1})})).json();return a.length?{rev:rev+1}:null},
+ base(k){try{const v=localStorage.getItem('bfxcl_'+k);return v==null?undefined:JSON.parse(v)}catch{return undefined}},
+ setBase(k,v){try{localStorage.setItem('bfxcl_'+k,JSON.stringify(v))}catch{}},
+ merge(b,l,r){const J=JSON.stringify;
+  if(Array.isArray(l)||Array.isArray(r)){const id=x=>x&&x.id!=null?'i'+x.id:'j'+J(x),M=a=>{const m=new Map();(Array.isArray(a)?a:[]).forEach(x=>m.set(id(x),x));return m},B=M(b),L=M(l),R=M(r);
+   L.forEach((x,k)=>{if(!B.has(k)||J(B.get(k))!==J(x))R.set(k,x)});B.forEach((x,k)=>{if(!L.has(k))R.delete(k)});return [...R.values()]}
+  if(l&&typeof l==='object'&&r&&typeof r==='object'){const B=b&&typeof b==='object'?b:{},o={...r};Object.keys(l).forEach(k=>{if(!(k in B)||J(B[k])!==J(l[k]))o[k]=l[k]});Object.keys(B).forEach(k=>{if(!(k in l))delete o[k]});return o}
+  return J(l)!==J(b)?l:r},
+ async syncKey(k){const J=JSON.stringify;const loc=S.get(k,undefined);
+  for(let i=0;i<4;i++){const rr=await this.pull(k),rem=rr?rr.value:undefined;let m;
+   if(rem===undefined){if(loc===undefined)return false;m=loc}else if(loc===undefined)m=rem;else m=this.merge(this.base(k),loc,rem);
+   if(rem===undefined||J(m)!==J(rem)){if(!await this.push(k,m,rr?rr.rev:null))continue}
+   if(J(S.get(k,undefined))!==J(loc))return false;
+   this.setBase(k,m);if(J(m)!==J(loc)){try{localStorage.setItem('bfx_'+k,J(m))}catch{}BK.sched();return true}return false}
+  return false},
+ async syncAll(){if(!this.on()||this.busy)return;this.busy=true;let ch=false;
+  try{for(const k of this.keys())if(await this.syncKey(k))ch=true;this.st='ok'}catch(e){this.st='err'}finally{this.busy=false}
+  if(ch&&typeof render==='function'&&!$('#modal')&&!['planner','login','register','staffLogin','forgot','splash'].includes(st.scr)&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render({keep:true})},
+ dirty(k){if(!this.on())return;if(k==='session'){setTimeout(()=>this.syncAll(),300);return}if(!this.keys().includes(k))return;this.q.add(k);clearTimeout(this.t);this.t=setTimeout(async()=>{while(this.busy)await new Promise(r=>setTimeout(r,200));this.busy=true;try{for(const x of [...this.q]){this.q.delete(x);await this.syncKey(x)}this.st='ok'}catch(e){this.st='err'}finally{this.busy=false}},500)},
+ label(){if(!this.on())return 'Sin configurar (modo local en este dispositivo)';const n=this.gs()?'Google Sheets':'Supabase';return this.st==='ok'?n+': conectada ✓ (los WOD se comparten con todos los dispositivos)':this.st==='err'?n+': sin conexión, reintentando…':n+': conectando…'},
+ start(){if(!this.on())return;setInterval(()=>{if(!document.hidden)this.syncAll()},12000);window.addEventListener('online',()=>this.syncAll());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.syncAll()})}};
+function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;document.querySelector('.phone').appendChild(t);setTimeout(()=>t.remove(),2600)}
+function modal(h){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=emo('<div>'+h+'</div>');m.onclick=e=>{if(e.target===m)closeModal()};document.querySelector('.phone').appendChild(m)}
+const closeModal=()=>$('#modal')?.remove();
+const unread=()=>S.get('notifs',[]).filter(n=>n.u===S.get('session')&&!n.read).length;
+const hdr=(title,back)=>`<div class="top">${back?`<button class="ib" data-a="back">‹</button>`:`<button class="ib" data-a="go" data-s="profile">☰</button>`}<h2>${title}</h2><button class="ib" data-a="go" data-s="notifs">🔔${unread()?`<span class="dot">${unread()}</span>`:''}</button></div>`;
+function navbar(){
+  const r=role();if(!r||['splash','login','register','forgot','staffLogin'].includes(st.scr))return '';
+  const t=r==='alumno'?[['home','🏠','Inicio'],['classes','📅','Clases'],['history','🏆','Historial'],['profile','👤','Perfil']]
+          :[['home','🏠','Panel'],['build','✏️','Cargar WOD'],['wall','📌','Muro'],['classes','📅','Clases'],['admin','⚙️','Admin']];
+  const cur=st.scr;
+  return `<div class="nav">${t.map(([s,i,l])=>`<button class="${cur===s||(s==='classes'&&['roster','book'].includes(cur))||(s==='admin'&&['adminUsers','library','schedule','stats'].includes(cur))||(s==='build'&&['planner'].includes(cur))||(s==='admin'&&cur==='taught')?'on':''}" data-a="go" data-s="${s}"><span class="i">${i}</span>${l}</button>`).join('')}</div>`}
+let lastKey='';
+function render(o={}){
+  sweep();
+  const key=st.scr+'|'+JSON.stringify(st.p),y=(o.keep||key===lastKey)?$('#screen').scrollTop:0;lastKey=key;
+  if(me()&&!me().active){localStorage.removeItem('bfx_session');if(!['splash','login','register','forgot','staffLogin'].includes(st.scr))st.scr='login'}
+  if(!me()&&!['splash','login','register','forgot','staffLogin'].includes(st.scr))st.scr='login';
+  if(me()?.role==='alumno'&&['planner','roster','adminUsers','library','schedule','stats','admin','taught','build','wall'].includes(st.scr))st.scr='home';
+  $('#screen').innerHTML=emo((V[st.scr]||V.home)());
+  $('#navwrap').innerHTML=emo(navbar());$('#screen').scrollTop=y;
+}
+const V={};
+V.splash=()=>{setTimeout(()=>{if(st.scr==='splash')go(me()?'home':'login')},1800);return `<div class="splash"><div class="logobg" role="img" aria-label="B Focus X"></div><div style="font-weight:900;font-size:19px;font-style:italic;letter-spacing:.02em">ENTRENÁ. <span class="or">SUPERÁTE.</span></div><div class="load"><i></i></div></div>`};
+V.login=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><div style="margin:0 0 26px;font-weight:700;letter-spacing:.04em">TU BOX DE CROSSFIT</div>
+<div class="field"><span>👤</span><input id="em" placeholder="Nombre o alias" autocomplete="username"></div>
+<div class="field" id="pwf" style="display:none"><span>🔒</span><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><span data-a="eye" style="cursor:pointer;color:#bbb">👁</span></div>
+<div class="err" id="er"></div><button class="btn p" data-a="login">Iniciar sesión</button>
+<div class="row" style="gap:10px;color:#aaa;margin:18px 0"><hr style="flex:1;border-color:#333"> o <hr style="flex:1;border-color:#333"></div>
+<button class="btn o" data-a="go" data-s="register">Registrarse</button>
+<button class="btn o" style="margin-top:12px;border-color:#666;color:#eee" data-a="go" data-s="staffLogin">🛡️ Acceso profes</button>
+<p style="margin-top:18px;font-size:14px">Entrená con B Focus X</p></div>`;
+V.staffLogin=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><div style="margin:0 0 4px;font-weight:700;letter-spacing:.04em">🛡️ ACCESO PROFES</div><p class="mut" style="font-size:13px;margin-bottom:22px">Portal exclusivo de profes: ingresá con tu usuario y contraseña para cargar los WOD de entrenamiento.</p>
+<div class="field"><span>👤</span><input id="sem" type="text" placeholder="Usuario (ej: Prof. Mati)" autocomplete="username" autocapitalize="off"></div>
+<div class="field"><span>🔒</span><input id="spw" type="password" placeholder="Contraseña" autocomplete="current-password"><span data-a="eye" data-t="spw" style="cursor:pointer;color:#bbb">👁</span></div>
+<div class="err" id="er"></div><button class="btn p" data-a="staffLogin">Ingresar</button>
+<p style="margin:18px 0;font-size:14px;cursor:pointer" data-a="go" data-s="forgot">¿Olvidaste tu contraseña?</p><button class="btn o" data-a="go" data-s="login">Volver</button></div>`;
+V.register=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><h2 style="margin:0 0 6px">Registrate</h2><p class="mut" style="font-size:14px;margin-bottom:18px">Solo con tu nombre o alias.</p><div class="field"><span>👤</span><input id="rn" placeholder="Nombre o alias" autocomplete="nickname" maxlength="40"></div><div class="err" id="er"></div><button class="btn p" data-a="register">Entrar</button><button class="btn o" style="margin-top:10px" data-a="go" data-s="login">Volver</button></div>`;
+V.forgot=()=>`<div class="bgimg" style="min-height:100%;padding:0 24px 24px;text-align:center"><div class="logobg" role="img" aria-label="B Focus X"></div><h2 style="margin:0 0 12px">Recuperar acceso</h2><p style="margin-bottom:14px;font-size:15px;line-height:1.5">Los <b>alumnos</b> entran solo con su nombre o alias: no necesitan contraseña.</p><p class="mut" style="margin-bottom:22px;font-size:14px;line-height:1.5">Si sos <b>profe</b> y olvidaste tu contraseña, pedile al otro profe que la restablezca desde <b>Admin → Gestionar Usuarios</b>. Queda en <b>coach123</b> hasta que la cambies desde tu perfil.</p><button class="btn o" data-a="go" data-s="staffLogin">Volver</button></div>`;
+
+function nextBooking(uid){
+  const now=Date.now();return bookings().filter(b=>b.u===uid&&b.st==='confirmed'&&startOf(b.d,b.h).getTime()>now-3600000).sort((a,b)=>startOf(a.d,a.h)-startOf(b.d,b.h))[0]}
+const wodCards=u=>{const ws=S.get('wods',{}),bs=bookings().filter(b=>b.u===u.id&&b.st==='confirmed'&&startOf(b.d,b.h).getTime()>Date.now()-3600000).sort((a,b)=>startOf(a.d,a.h)-startOf(b.d,b.h)).slice(0,3);
+  if(!bs.length)return '';
+  return `<h3 style="margin:4px 0 10px">Qué vas a entrenar</h3>`+bs.map(b=>{const w=ws[b.k],bl=w?Object.keys(w.blocks||{}).filter(x=>BLOCKS[x]&&w.blocks[x]).map(x=>BLOCKS[x]):[];
+   return `<div class="card" style="cursor:pointer" data-a="wod" data-d="${b.d}" data-h="${b.h}"><div class="row" style="justify-content:space-between"><b>${DS[pd(b.d).getDay()]} ${dm(b.d)} · ${HH(b.h)} hs</b><span class="pill ${w?'ok':''}">${w?'WOD publicado ✓':'Por publicar'}</span></div>
+   ${w?`<div style="font-weight:700;margin-top:6px">${esc(w.title||'Entrenamiento')}${w.type&&w.type!=='—'?` <span class="or">· ${esc(w.type)}</span>`:''}</div>${bl.length?`<div class="mut" style="font-size:13px;margin-top:3px">${bl.join(' · ')}</div>`:''}${w.hasSecret?'<div class="or" style="font-size:13px;margin-top:6px">🎁 Hay una sorpresa preparada para esta clase</div>':''}<div class="or" style="font-size:13px;margin-top:6px">Ver WOD completo ›</div>`:'<div class="mut" style="font-size:13px;margin-top:6px">El profe todavía no publicó el entrenamiento de esta clase. Te avisamos cuando lo cargue.</div>'}</div>`}).join('')};
+V.home=()=>{const u=me();return role()==='admin'?V.coachHome():V.studentHome(u)};
+V.studentHome=u=>{const nb=nextBooking(u.id);
+  return `<div style="position:relative"><div class="hero"><div class="top" style="background:none;position:absolute;left:0;right:0;top:0"><button class="ib" data-a="go" data-s="profile">☰</button><div style="flex:1;text-align:center">${logo(20)}</div><button class="ib" data-a="go" data-s="notifs">🔔${unread()?`<span class="dot">${unread()}</span>`:''}</button></div>
+  <div class="hi"><h1>Hola, ${esc(u.name.split(' ')[0])} 👋</h1><div style="font-weight:500">Dale, a entrenar!</div></div></div>
+  <div class="next"><div class="row" style="gap:12px"><span style="font-size:30px;color:var(--or)">📅</span><div><div style="font-size:14px">Tu próxima clase</div>${nb?`<div style="font-weight:700;font-size:17px">${DS[pd(nb.d).getDay()]}, ${dm(nb.d)} - ${HH(nb.h)} hs</div><div class="or" style="font-size:14px;font-weight:500">Quedan ${free(nb.k)} cupos</div>`:`<div class="mut">Sin reservas activas</div>`}</div></div>
+  <button class="btn p" style="margin-top:10px" data-a="go" data-s="classes">📅 Reservar clase</button></div></div>
+  <div class="sec" style="padding-bottom:0">${wodCards(u)}</div><div class="sec"><div class="grid2"><div class="tile" data-a="wodNext"><span class="ic">🏋️</span>WOD<br>de la clase</div><div class="tile" data-a="go" data-s="classes"><span class="ic">🗓️</span>Mi calendario</div>
+  <div class="tile" data-a="go" data-s="history"><span class="ic">📊</span>Mi progreso</div><div class="tile" data-a="go" data-s="profile"><span class="ic">👤</span>Mi perfil</div></div></div><div style="height:16px"></div>`};
+V.classes=()=>{
+  const wk=weekDates(st.week),d=wk[st.day],staff=role()!=='alumno',uid=S.get('session');
+  return hdr(staff?'Clases':'Reservar Clase')+`<div class="row" style="justify-content:space-between;padding:0 18px 8px;font-size:13px"><button class="chip" data-a="wk" data-v="-1">‹ Semana</button><span class="mut">${dm(wk[0])} – ${dm(wk[4])}</span><button class="chip" data-a="wk" data-v="1">Semana ›</button></div>
+  <div class="days">${wk.map((x,i)=>`<button class="${i===st.day?'on':''}" data-a="day" data-v="${i}">${DS[pd(x).getDay()]}<b>${dm(x)}</b></button>`).join('')}</div>`+
+  HOURS.map(h=>{const k=K(d,h),f=free(k),mine=myBook(uid,k),on=isOn(d,h),past=!canAct(d,h),c=cfgOf(d,h);
+    if(!on&&!staff)return '';
+    let badge=staff?`<span>${taken(k)}/${CAP}</span>`:`<span>${f} cupos</span>`,pill='';
+    if(!on)badge='<span class="pill">Inactivo</span>';else if(mine)pill='<span class="pill ok">Tu reserva ✓</span>';else if(past&&!staff)pill='<span class="pill">Cerrada</span>';else if(f===0)pill='<span class="pill">Completo</span>';else if(f<=2)pill='<span class="pill or">Últimos lugares</span>';
+    if(on&&!staff&&(mine||f===0||past))badge='';
+    const dim=!on||(!staff&&past&&!mine);if(on&&!staff&&S.get('wods',{})[k])pill+='<span class="pill ok">WOD ✓</span>';
+    return `<div class="slot ${dim?'off':''}" data-a="${staff?'roster':'book'}" data-d="${d}" data-h="${h}"><div><div class="t">${HH(h)} hs</div><div class="p">${esc(teacher(d,h))}${c.special?` · <span class="or">${esc(c.special)}</span>`:''}</div></div><div class="m">${badge}${pill}<span>›</span></div></div>`}).join('')+(!staff&&!HOURS.some(h=>isOn(d,h))?'<p class="mut" style="padding:24px 16px;text-align:center">No hay clases programadas este día.</p>':'')+'<div style="height:16px"></div>'};
+V.history=()=>{const u=me(),bs=bookings().filter(b=>b.u===u.id).sort((a,b)=>startOf(b.d,b.h)-startOf(a.d,a.h)),prs=S.get('prs',[]).filter(p=>p.u===u.id);
+  const cnt=[0,0,0,0,0];bs.filter(b=>b.st==='confirmed').forEach(b=>{const w=pd(b.d).getDay();if(w>=1&&w<=5)cnt[w-1]++});const mx=Math.max(1,...cnt);
+  return hdr('Historial')+`<div class="pad"><div class="grid2"><div class="card"><div class="mut" style="font-size:13px">Clases reservadas</div><div class="num">${bs.filter(b=>b.st==='confirmed').length}</div></div><div class="card"><div class="mut" style="font-size:13px">Asistencias</div><div class="num">${bs.filter(b=>b.att).length}</div></div></div>
+  <div class="card"><h3 style="margin-bottom:12px">Estadísticas semanales</h3><div class="bars" style="margin-bottom:22px">${cnt.map((c,i)=>`<div style="height:${c/mx*100}%"><span>${'LMMJV'[i]}</span></div>`).join('')}</div></div>
+  <div class="card"><h3 style="margin-bottom:8px">🏆 Marcas personales (PR)</h3>${prs.map(p=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid #2a2a2a"><span>${esc(p.ex)}</span><b class="or">${esc(p.val)}</b></div>`).join('')||'<p class="mut" style="font-size:14px">Todavía no cargaste marcas.</p>'}<button class="btn o s" style="margin-top:10px" data-a="addPR">+ Agregar PR</button></div>
+  <h3 style="margin:10px 0">Reservas e historial de WODs</h3>${bs.map(b=>`<div class="card row" style="gap:10px;cursor:pointer" data-a="${b.st==='confirmed'?'wod':''}" data-d="${b.d}" data-h="${b.h}"><div><b>${DS[pd(b.d).getDay()]} ${dm(b.d)} · ${HH(b.h)}</b><div class="mut" style="font-size:13px">${esc(wodOf(b.k).title)}</div>${b.res?`<div class="or" style="font-size:13px">Resultado: ${esc(b.res)}</div>`:''}</div><span class="pill ${b.st==='confirmed'?'ok':'bad'}" style="margin-left:auto">${b.st==='confirmed'?(b.att?'Asistió':'Reservada'):'Cancelada'}</span></div>`).join('')||'<p class="mut">Sin reservas aún.</p>'}</div>`};
+V.profile=()=>{const u=me(),nb=nextBooking(u.id),pf=S.get('pref',{})[u.id]||{h2:true,m30:true},adm=u.role==='admin',canN=!!window.Notification&&Notification.permission==='default';
+  return hdr('Mi Perfil')+`<div class="pad" style="text-align:center"><div class="av" style="${u.photo?`background-image:url('${u.photo}')`:''}">${u.photo?'':esc(u.name[0])}</div><h2 style="font-size:24px;font-weight:900">${esc(u.name)}</h2><div class="mut" style="margin-bottom:16px">${adm?'Administrador · Profe':esc(u.phone||'Alumno')}</div>
+  <div class="list" style="text-align:left">
+  ${adm?`<div class="it" data-a="go" data-s="taught">🗓️<div>Clases dictadas<br><b style="font-weight:400;font-size:14px">Ver historial</b></div><span class="go">›</span></div>`:`<div class="it">📅<div>Próxima clase<br><b style="font-weight:400;font-size:14px">${nb?DS[pd(nb.d).getDay()]+', '+dm(nb.d)+' - '+HH(nb.h)+' hs':'—'}</b></div></div>
+  <div class="it" data-a="go" data-s="history">🗓️<div>Historial de clases<br><b style="font-weight:400;font-size:14px">${bookings().filter(b=>b.u===u.id&&b.att).length} asistencias</b></div><span class="go">›</span></div>
+  <div class="it">⚙️<div>Membresía<br><b style="font-weight:400;font-size:14px"><span class="${u.active?'or':''}">${u.active?'Activa':'Inactiva'}</span></b></div></div>`}
+  <div class="it" data-a="editProfile">✏️ Editar perfil<span class="go">›</span></div>
+  ${adm?'':`<div class="it">⏰ Recordatorio 2 h antes<input class="sw" type="checkbox" data-a="pref" data-k="h2" ${pf.h2?'checked':''} style="margin-left:auto"></div>
+  <div class="it">⏰ Recordatorio 30 min antes<input class="sw" type="checkbox" data-a="pref" data-k="m30" ${pf.m30?'checked':''} style="margin-left:auto"></div>`}
+  ${canN?`<div class="it" data-a="perm">🔔 Activar avisos del navegador<span class="go">›</span></div>`:''}</div>
+  <button class="btn p" style="margin-top:8px" data-a="logout">↪ Cerrar sesión</button></div>`};
+V.notifs=()=>{const l=S.get('notifs',[]).filter(n=>n.u===S.get('session'));const all=S.get('notifs',[]);all.forEach(n=>{if(n.u===S.get('session'))n.read=true});S.set('notifs',all);
+  return hdr('Notificaciones',1)+`<div class="pad">${l.map(n=>{const w=n.offer&&S.get('wait',[]).find(x=>x.u===n.u&&x.k===n.offer&&x.st==='offered'&&x.until>Date.now());return `<div class="card"><div>${esc(n.text)}</div><div class="mut" style="font-size:12px;margin-top:4px">${new Date(n.ts).toLocaleString('es-AR')}</div>${w?`<button class="btn p s" style="margin-top:8px" data-a="accept" data-k="${n.offer}">Aceptar lugar</button>`:''}</div>`}).join('')||'<p class="mut">No tenés notificaciones.</p>'}</div>`};
+
+/* ----- WOD ----- */
+V.wod=()=>{const {d,h}=st.p,k=K(d,h),w=wodOf(k),staff=role()!=='alumno',sec=staff?S.get('secrets',{})[k]:null;
+  if(!staff&&!myBook(S.get('session'),k))return hdr('WOD de la Clase',1)+'<div class="pad"><p class="mut">Necesitás una reserva confirmada para ver el entrenamiento.</p></div>';
+  if(w._default)return hdr('WOD de la Clase',1)+`<div class="pad"><h2>Todavía sin entrenamiento</h2><p class="mut" style="margin:8px 0 16px;font-size:14px">${DF[pd(d).getDay()]} ${dm(d)} - ${HH(h)} hs · El coach aún no publicó el WOD de esta clase.</p>${staff?`<button class="btn p" data-a="plan" data-d="${d}" data-h="${h}">Planificar entrenamiento</button>`:''}</div>`;
+  return hdr('WOD de la Clase',1)+`<div class="wodhero"></div><div class="pad" style="margin-top:-60px"><h1 style="font-size:26px;font-weight:900">${esc(w.title)}</h1><div style="margin-bottom:6px">${DF[pd(d).getDay()]} ${dm(d)} - ${HH(h)} hs · <span class="or">${esc(w.type)}</span></div><div style="height:12px"></div>
+  ${Object.keys(BLOCKS).filter(b=>w.blocks[b]).map(b=>`<div class="bl"><h3>${BLOCKS[b]}</h3><pre>${esc(w.blocks[b])}</pre></div>`).join('')}
+  ${w.rx?`<div class="card"><b class="or">RX</b> ${esc(w.rx)}<br><b class="or">Scaled</b> ${esc(w.scaled)}</div>`:''}${w.notes?`<div class="card"><b>Coach:</b> ${esc(w.notes)}</div>`:''}
+  ${w.hasSecret?`<div class="surprise">🎁 Hay una sorpresa preparada para esta clase</div>`:''}
+  ${sec?`<div class="secret"><b class="or">🎁 EJERCICIO SORPRESA (solo staff)</b><p style="margin-top:6px"><b>${esc(sec.name)}</b></p><p style="font-size:14px">${esc(sec.detail)}</p><p style="font-size:13px;margin-top:6px" class="mut">Notas privadas: ${esc(sec.priv)}</p><p style="font-size:13px" class="mut">Seguridad/escalado: ${esc(sec.safety)}</p></div>`:''}
+  <button class="btn o" style="margin:6px 0 10px" data-a="video" data-d="${d}" data-h="${h}">▶ Ver Videos</button>${staff?`<button class="btn p" data-a="plan" data-d="${d}" data-h="${h}">Editar entrenamiento</button>`:''}</div>`};
+
+/* ----- COACH ----- */
+V.coachHome=()=>{const t=iso(new Date()),w=weekDates(0);const day=todayOrFirst();const mine=HOURS.filter(h=>isOn(day,h)&&teacher(day,h)===me().name);
+  return hdr('Panel Coach')+`<div class="pad"><div class="wall"><span class="tag">PORTAL DE PROFES</span></div><h2 style="margin:0 0 12px">Hola, ${esc(me().name)} 👋</h2><div class="grid2"><div class="tile big" data-a="go" data-s="classes"><span class="ic">📅</span>Clases de hoy<br>(${mine.length})</div><div class="tile big" data-a="go" data-s="classes"><span class="ic">👥</span>Alumnos inscriptos</div>
+  <div class="tile big" data-a="go" data-s="build"><span class="ic">✏️</span>Armar clases</div><div class="tile big" data-a="go" data-s="build"><span class="ic">🔒</span>Ejercicio Sorpresa</div></div>
+  <h3 style="margin:18px 0 8px">Acciones rápidas</h3><div class="list"><div class="it" data-a="wod" data-d="${day}" data-h="${mine[0]||18}">» Ver WOD del día</div><div class="it" data-a="go" data-s="classes">📋 Marcar asistencia</div><div class="it" data-a="go" data-s="wall">📌 Muro de WODs<span class="go">›</span></div><div class="it" data-a="go" data-s="build">✏️ Editar entrenamiento</div><div class="it" data-a="go" data-s="taught">🗓️ Clases dictadas<span class="go">›</span></div><div class="it" data-a="go" data-s="admin">⚙️ Panel de administración<span class="go">›</span></div></div>
+  <h3 style="margin:14px 0 8px">Mis clases (${DF[pd(day).getDay()]} ${dm(day)})</h3>${mine.map(h=>`<div class="slot" style="margin:0 0 8px" data-a="roster" data-d="${day}" data-h="${h}"><div class="t">${HH(h)} hs</div><div class="m"><span>${taken(K(day,h))}/${CAP} inscriptos</span>›</div></div>`).join('')||'<p class="mut">Sin clases asignadas.</p>'}</div>`};
+V.roster=()=>{const {d,h}=st.p,k=K(d,h),bs=bookings().filter(b=>b.k===k&&b.st==='confirmed'),wl=S.get('wait',[]).filter(x=>x.k===k&&['waiting','offered'].includes(x.st));
+  return hdr(`${HH(h)} · ${DS[pd(d).getDay()]} ${dm(d)}`,1)+`<div class="pad"><div class="card"><b>${teacher(d,h)}</b><div class="mut" style="font-size:14px">${taken(k)}/${CAP} inscriptos · ${free(k)} libres</div></div>
+  <div class="row" style="gap:8px;margin-bottom:12px"><button class="btn p s" data-a="wod" data-d="${d}" data-h="${h}">Ver WOD</button><button class="btn o s" data-a="plan" data-d="${d}" data-h="${h}">Planificar</button></div>
+  <h3 style="margin-bottom:8px">Asistencia</h3>${bs.map(b=>{const u=uById(b.u);return `<div class="card row" style="gap:10px"><div style="flex:1"><b>${esc(u?.name)}</b><div class="mut" style="font-size:12px">${esc(b.obs||'')}</div>${b.res?`<div class="or" style="font-size:12px">🏆 ${esc(b.res)}</div>`:''}</div><button class="btn s ${b.att?'p':'o'}" data-a="att" data-id="${b.id}">${b.att?'Presente ✓':'Marcar'}</button><button class="btn o s" data-a="obs" data-id="${b.id}">📝</button><button class="btn o s" data-a="res" data-id="${b.id}">🏆</button></div>`}).join('')}
+  ${dummy(k)?`<p class="mut" style="font-size:13px">+ ${dummy(k)} alumnos más inscriptos (datos de ejemplo: modo demo activo)</p>`:''}${wl.length?`<h3 style="margin:14px 0 8px">Lista de espera</h3>${wl.map(x=>`<div class="card">${esc(uById(x.u)?.name)} · ${x.st==='offered'?'oferta enviada':'esperando'}</div>`).join('')}`:''}</div>`};
+V.planner=()=>{
+  const p=st.p,dts=[...new Set([...weekDates(-1),...weekDates(0),...weekDates(1),...weekDates(2)])],d=p.d||todayOrFirst(),h=p.h||Math.min(21,Math.max(8,new Date().getHours()+1)),k=K(d,h),w=S.get('wods',{})[k]||{title:'',type:'AMRAP',blocks:{},rx:'',scaled:'',notes:'',hasSecret:false},sec=S.get('secrets',{})[k]||{},tp=S.get('templates',[]);
+  return hdr('Planificador de WOD',stack.length>0)+`<div class="pad"><div class="grid2"><div class="field"><select id="pd" data-a="pl">${dts.map(x=>`<option value="${x}" ${x===d?'selected':''}>${DS[pd(x).getDay()]} ${dm(x)}</option>`).join('')}</select></div><div class="field"><select id="ph" data-a="pl">${HOURS.map(x=>`<option value="${x}" ${x===h?'selected':''}>${HH(x)}</option>`).join('')}</select></div></div>
+  <div class="field"><select id="tpl" data-a="loadtpl"><option value="">📁 Cargar plantilla…</option>${tp.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select></div>
+  <label class="l">Nombre del entrenamiento</label><div class="field"><input id="pt" value="${esc(w.title)}"></div>
+  <label class="l">Modalidad</label><div class="field"><select id="py">${WODTYPES.map(x=>`<option ${x===w.type?'selected':''}>${x}</option>`).join('')}</select></div>
+  ${Object.keys(BLOCKS).map(b=>`<label class="l">${BLOCKS[b]}</label><div class="field ta"><textarea id="b_${b}" placeholder="Ejercicios, reps, series, peso, tiempo, distancia, rondas, descanso…">${esc(w.blocks?.[b]||'')}</textarea></div>`).join('')}
+  <button class="btn o" style="margin:2px 0 12px" data-a="addToWod">＋ Agregar ejercicio de la biblioteca</button>
+  <label class="l">Versión RX</label><div class="field"><input id="prx" value="${esc(w.rx||'')}"></div><label class="l">Versión Scaled</label><div class="field"><input id="psc" value="${esc(w.scaled||'')}"></div>
+  <label class="l">Indicaciones del coach</label><div class="field ta"><textarea id="pn">${esc(w.notes||'')}</textarea></div>
+  <label class="l">Video / imagen demostrativa (URL)</label><div class="field"><input id="pv" value="${esc(w.video||'')}"></div>
+  <div class="secret"><label class="row" style="gap:10px;font-weight:700"><input class="sw" type="checkbox" id="ps" ${w.hasSecret?'checked':''}> 🎁 EJERCICIO SORPRESA (oculto para alumnos)</label>
+  <div class="field" style="margin-top:10px"><input id="sn" placeholder="Nombre del ejercicio" value="${esc(sec.name||'')}"></div><div class="field ta"><textarea id="sd" placeholder="Descripción, reps, peso…">${esc(sec.detail||'')}</textarea></div>
+  <div class="field ta"><textarea id="sp" placeholder="Notas privadas: cómo enseñarlo">${esc(sec.priv||'')}</textarea></div><div class="field ta"><textarea id="ss" placeholder="Seguridad, técnica y escalado">${esc(sec.safety||'')}</textarea></div></div>
+  <label class="row" style="gap:10px;margin-bottom:12px;font-size:14px"><input type="checkbox" id="pall" ${p.all?'checked':''}> Aplicar a todos los horarios de ese día</label>
+  <button class="btn p" data-a="savewod">Guardar WOD</button><div class="row" style="gap:8px;margin-top:8px"><button class="btn o s" style="flex:1" data-a="savetpl">Guardar como plantilla</button><button class="btn o s" style="flex:1" data-a="dupwod">Duplicar a otra fecha</button></div></div>`};
+const allLib=()=>{const r=[];Object.entries(LIB).forEach(([c,a])=>a.forEach(e=>r.push([c,e])));S.get('custom',[]).forEach(x=>r.push([x.cat||'Personalizado',x.name,x]));return r};
+
+/* ----- ADMIN ----- */
+function metrics(){const wk=[...weekDates(0)];let tk=0,cls=0,full=0,fr=0,td=0;const perDay=[],hrs={};
+  wk.forEach(d=>{let s=0;HOURS.forEach(h=>{if(!isOn(d,h))return;const k=K(d,h),t=taken(k);cls++;tk+=t;s+=t;if(d===iso(new Date()))td+=t;fr+=CAP-t;if(t>=CAP)full++;hrs[h]=(hrs[h]||0)+t});perDay.push(s)});
+  const top3=Object.entries(hrs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>HH(+x[0]));
+  return {tk,td,cls,full,fr,occ:cls?Math.round(tk/(cls*CAP)*100):0,perDay,top3,act:users().filter(u=>u.role==='alumno'&&u.active).length,att:bookings().filter(b=>b.att).length,abs:bookings().filter(b=>b.st==='confirmed'&&!b.att&&startOf(b.d,b.h)<Date.now()).length}}
+V.adminHome=()=>{const m=metrics();const mx=Math.max(1,...m.perDay);
+  return hdr('Panel Admin')+`<div class="pad"><div class="grid2"><div class="card"><div style="font-size:13px">Alumnos activos</div><div class="num">${m.act}</div></div><div class="card"><div style="font-size:13px">Reservas hoy</div><div class="num">${m.td}</div></div><div class="card"><div style="font-size:13px">Ocupación</div><div class="num">${m.occ}%</div></div><div class="card"><div style="font-size:13px">Clases completas</div><div class="num">${m.full}</div></div></div>
+  <h3 style="margin:6px 0 10px">Resumen semanal</h3><div class="bars" style="margin-bottom:26px">${m.perDay.map((c,i)=>`<div style="height:${c/mx*100}%"><span>${'LMMJV'[i]}</span></div>`).join('')}</div>
+  <div class="list"><div class="it" data-a="go" data-s="adminUsers">👥 Gestionar Usuarios<span class="go">›</span></div><div class="it" data-a="go" data-s="library">✏️ Biblioteca de Ejercicios<span class="go">›</span></div><div class="it" data-a="go" data-s="build">📅 Armar clases y WOD<span class="go">›</span></div><div class="it" data-a="go" data-s="schedule">⚙️ Configuración de horarios<span class="go">›</span></div><div class="it" data-a="go" data-s="stats">📈 Estadísticas<span class="go">›</span></div><div class="it">⚙️ Datos de ejemplo (simula ocupación)<input class="sw" type="checkbox" data-a="demo" ${S.get('demo',false)?'checked':''} style="margin-left:auto"></div></div>
+  <div class="card" style="margin-top:16px"><b>☁️ Nube</b><p class="mut" style="font-size:13px;margin:4px 0 14px">${CL.label()}</p><b>💾 Copia de seguridad</b><p class="mut" style="font-size:13px;margin:6px 0 10px">Los datos se guardan en este dispositivo. Descargá una copia para no perderlos o para pasarlos a otro dispositivo.</p><div class="row" style="gap:8px"><button class="btn p s" style="flex:1" data-a="bkExport">Descargar copia</button><button class="btn o s" style="flex:1" data-a="bkImport">Restaurar</button></div><input type="file" id="rf" accept=".json,application/json" hidden></div></div>`};
+V.admin=V.adminHome;
+V.wall=()=>{const ws=S.get('wods',{}),g={};
+  Object.entries(ws).forEach(([k,w])=>{if(!w||w._default)return;const [d,h]=k.split('|'),id=[d,w.title,w.at||0,w.by||''].join('~');(g[id]=g[id]||{d,w,hs:[]}).hs.push(+h)});
+  const L=Object.values(g).sort((a,b)=>(b.w.at||0)-(a.w.at||0)||b.d.localeCompare(a.d));
+  const hrs=a=>{a.sort((x,y)=>x-y);return a.length===HOURS.length?'Todo el día':a.map(HH).join(' · ')};
+  const bl=w=>Object.keys(w.blocks||{}).filter(k=>BLOCKS[k]&&w.blocks[k]&&(!Array.isArray(w.blocks[k])||w.blocks[k].length)).map(k=>BLOCKS[k]);
+  return hdr('Muro de WODs')+`<div class="pad wall"><span class="tag">SOLO PROFES</span><p class="mut" style="font-size:13px;margin:0 0 12px">Entrenamientos cargados por el equipo. Tocá uno para verlo.</p>
+  <button class="btn p" style="margin-bottom:16px" data-a="go" data-s="build">✏️ Cargar WOD de entrenamiento</button>
+  ${L.map(e=>{const w=e.w,b=bl(w);return `<div class="ent" data-a="wod" data-d="${e.d}" data-h="${e.hs[0]}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(w.title||'WOD sin título')}</b>${w.hasSecret?'<span class="pill or">🎁</span>':''}</div><div class="mut">${DS[pd(e.d).getDay()]} ${dm(e.d)} · ${hrs(e.hs)}${w.type?' · '+esc(w.type):''}</div><div class="mut">Cargado por <b style="color:#ddd">${esc(w.by||'Equipo')}</b>${w.at?' · '+new Date(w.at).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div>${b.length?`<div class="mut" style="margin-top:4px">${b.join(' · ')}</div>`:''}</div>`}).join('')||'<p class="mut">Todavía no hay WODs cargados. Usá «Cargar WOD» para crear el primero.</p>'}</div>`};
+V.build=()=>{const wk=weekDates(st.week),d=wk[st.day],ws=S.get('wods',{}),sc=S.get('secrets',{}),nm=me().name;
+  let act=0,done=0;wk.forEach(x=>HOURS.forEach(h=>{if(isOn(x,h)){act++;if(ws[K(x,h)])done++}}));
+  return hdr('Armar clases')+`<div class="row" style="justify-content:space-between;padding:0 18px 8px;font-size:13px"><button class="chip" data-a="wk" data-v="-1">‹ Semana</button><span class="mut">${dm(wk[0])} – ${dm(wk[4])}</span><button class="chip" data-a="wk" data-v="1">Semana ›</button></div>
+  <div class="days">${wk.map((x,i)=>`<button class="${i===st.day?'on':''}" data-a="day" data-v="${i}">${DS[pd(x).getDay()]}<b>${dm(x)}</b></button>`).join('')}</div>
+  <div class="sec"><div class="card"><div class="row" style="justify-content:space-between"><span>Clases con WOD publicado</span><b class="or">${done} / ${act}</b></div><div style="height:6px;background:#2a2a2a;border-radius:3px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${act?Math.round(done/act*100):0}%;background:var(--or)"></i></div></div>
+  <div class="row" style="gap:8px;margin-bottom:12px"><button class="btn p s" style="flex:1" data-a="planDay">Armar todo el día</button><button class="btn o s" style="flex:1" data-a="go" data-s="schedule">Horarios y profes</button></div></div>`+
+  HOURS.map(h=>{const k=K(d,h),on=isOn(d,h),w=ws[k],mine=teacher(d,h)===nm,c=cfgOf(d,h);
+    return `<div class="slot ${on?'':'off'}" data-a="${on?'plan':'onoff'}" data-d="${d}" data-h="${h}"><div><div class="t">${HH(h)} hs</div><div class="p">${esc(teacher(d,h))}${mine?' · <span class="or">Tu clase</span>':''}${c.special?' · '+esc(c.special):''}</div></div><div class="m">${!on?'<span class="pill">Inactiva · tocá para activar</span>':w?`${sc[k]?'<span class="pill or">🎁</span>':''}<span class="pill ok">WOD listo ✓</span>`:'<span class="pill or">Armar</span>'}<span>›</span></div></div>`}).join('')+'<div style="height:16px"></div>'};
+V.taught=()=>{const nm=me().name,rows=[];[-1,0].forEach(w=>weekDates(w).forEach(d=>HOURS.forEach(h=>{if(isOn(d,h)&&teacher(d,h)===nm&&startOf(d,h)<new Date()){const bs=bookings().filter(b=>b.k===K(d,h)&&b.st==='confirmed');if(bs.length)rows.push({d,h,n:bs.length,a:bs.filter(b=>b.att).length})}})));
+  rows.sort((a,b)=>startOf(b.d,b.h)-startOf(a.d,a.h));
+  return hdr('Clases dictadas',1)+`<div class="pad">${rows.map(r=>`<div class="slot" style="margin:0 0 8px" data-a="roster" data-d="${r.d}" data-h="${r.h}"><div><div class="t">${DS[pd(r.d).getDay()]} ${dm(r.d)} · ${HH(r.h)}</div><div class="p">${esc(wodOf(K(r.d,r.h)).title)}</div></div><div class="m"><span>${r.a}/${r.n} asistieron</span>›</div></div>`).join('')||'<p class="mut">Todavía no hay clases dictadas con inscriptos.</p>'}</div>`};
+V.stats=()=>{const m=metrics(),ev=[-3,-2,-1,0].map(w=>{const ds=weekDates(w);return {l:dm(ds[0]),n:bookings().filter(b=>b.st==='confirmed'&&ds.includes(b.d)).length}}),mx=Math.max(1,...ev.map(x=>x.n));
+  return hdr('Estadísticas',1)+`<div class="pad"><div class="card">Reservas esta semana: <b class="or">${m.tk}</b> · Lugares libres: <b class="or">${m.fr}</b></div><div class="card">Horarios más solicitados: <b class="or">${m.top3.join(' · ')||'—'}</b></div><div class="card">Asistencias registradas: <b class="or">${m.att}</b> · Ausencias: <b class="or">${m.abs}</b></div><div class="card">Reservas confirmadas: <b class="or">${bookings().filter(b=>b.st==='confirmed').length}</b> · Cancelaciones: <b class="or">${bookings().filter(b=>b.st==='cancelled').length}</b></div>
+  <div class="card"><h3 style="margin-bottom:12px">Evolución de reservas (4 semanas)</h3><div class="bars" style="margin-bottom:24px">${ev.map(x=>`<div style="height:${x.n/mx*100}%"><span>${x.l}</span></div>`).join('')}</div></div></div>`};
+V.adminUsers=()=>{const us=users(),ad=us.filter(u=>u.role==='admin'),cl=us.filter(u=>u.role==='alumno');
+  return hdr('Usuarios',1)+`<div class="pad"><h3 style="margin-bottom:4px">Administradores (profes)</h3><p class="mut" style="font-size:12px;margin-bottom:8px">Cuentas fijas: arman las clases y los WOD diarios.</p>${ad.map(u=>`<div class="card row" style="gap:10px"><span class="or" style="font-size:22px">🛡️</span><div style="flex:1"><b>${esc(u.name)}</b><div class="mut" style="font-size:12px">${esc(u.email)}</div></div>${u.id!==me().id?`<button class="btn o s" data-a="resetPw" data-id="${u.id}">Restablecer clave</button>`:''}<span class="pill or">Admin fijo</span></div>`).join('')}
+  <div class="row" style="justify-content:space-between;margin:16px 0 8px"><h3>Alumnos y clientes (${cl.length})</h3><button class="btn p s" data-a="newClient">+ Nuevo</button></div>
+  ${cl.map(u=>`<div class="card"><div class="row"><div style="flex:1"><b>${esc(u.name)}</b><div class="mut" style="font-size:12px">${esc(u.email)} ${esc(u.phone||'')}</div></div><span class="pill ${u.active?'ok':'bad'}">${u.active?'Membresía activa':'Suspendida'}</span></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn o s" data-a="toggleU" data-id="${u.id}">${u.active?'Suspender':'Activar'}</button>${u.pass?`<button class="btn o s" data-a="resetPw" data-id="${u.id}">Quitar clave</button>`:''}<button class="btn d s" data-a="delU" data-id="${u.id}">Eliminar</button></div></div>`).join('')||'<p class="mut">Todavía no hay clientes.</p>'}</div>`};
+V.library=()=>{const cats=['Todas',...Object.keys(LIB),'Personalizado'],p=st.p,f=p.cat||'Todas',q=(p.q||'').toLowerCase(),fl=p.f||{};
+  const all=allLib().map(([c,e,x])=>({c,e,custom:!!x,...meta(c,e,x)}));
+  const opt=k=>[...new Set(all.map(x=>x[k]))].sort();
+  const sel=(k,l)=>`<div class="field" style="margin:0"><select data-a="flt" data-k="${k}"><option value="">${l}</option>${opt(k).map(v=>`<option ${fl[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`;
+  const l=all.filter(x=>(f==='Todas'||(f==='Personalizado'?x.custom:x.c===f))&&x.e.toLowerCase().includes(q)&&['lvl','eq','mu','mv'].every(k=>!fl[k]||x[k]===fl[k]));
+  return hdr('Biblioteca',1)+`<div style="padding:0 14px"><div class="field"><span>🔎</span><input id="lq" placeholder="Buscar ejercicio" value="${esc(p.q||'')}" data-a="lq"></div><div class="grid2" style="margin-bottom:10px">${sel('lvl','Nivel')}${sel('eq','Equipamiento')}${sel('mu','Grupo muscular')}${sel('mv','Movimiento')}</div></div><div class="chips">${cats.map(c=>`<button class="chip ${c===f?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="sec">${l.map(x=>`<div class="card"><div class="row"><b style="flex:1">${esc(x.e)}</b><span class="mut" style="font-size:12px">${esc(x.c)}</span></div><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class="pill">${esc(x.lvl)}</span><span class="pill">${esc(x.eq)}</span><span class="pill">${esc(x.mu)}</span><span class="pill">${esc(x.mv)}</span></div></div>`).join('')||'<p class="mut">Sin resultados.</p>'}<button class="btn p" data-a="addEx">+ Ejercicio personalizado</button><div style="height:16px"></div></div>`};
+V.schedule=()=>{const wk=weekDates(st.week),d=wk[st.day],tch=users().filter(u=>u.role==='admin');
+  return hdr('Horarios',1)+`<div class="row" style="justify-content:space-between;padding:0 18px 8px"><button class="chip" data-a="wk" data-v="-1">‹</button><span class="mut">${dm(wk[0])} – ${dm(wk[4])}</span><button class="chip" data-a="wk" data-v="1">›</button></div><div class="days">${wk.map((x,i)=>`<button class="${i===st.day?'on':''}" data-a="day" data-v="${i}">${DS[pd(x).getDay()]}<b>${dm(x)}</b></button>`).join('')}</div>
+  ${HOURS.map(h=>{const c=cfgOf(d,h);return `<div class="slot" style="cursor:default"><div><div class="t">${HH(h)}</div><div class="p">${c.dur||60} min${c.special?' · <span class="or">'+esc(c.special)+'</span>':''}</div></div><div class="m"><div class="field" style="margin:0;padding:0 8px"><select data-a="teach" data-d="${d}" data-h="${h}" style="padding:8px 0;font-size:13px">${tch.map(u=>`<option ${u.name===teacher(d,h)?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div><button class="ib" style="width:32px;font-size:18px" data-a="slotEdit" data-d="${d}" data-h="${h}">✏️</button><input class="sw" type="checkbox" data-a="onoff" data-d="${d}" data-h="${h}" ${isOn(d,h)?'checked':''}></div></div>`}).join('')}
+  <div style="padding:6px 14px 16px"><button class="btn o" data-a="dupweek">Duplicar esta semana a la siguiente</button></div>`};
+
+/* ================= ACCIONES ================= */
+const A={
+ go:e=>go(e.s),back:()=>history_back(),
+ login(){const q=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,er=$('#er');if(!q)return er.textContent='Ingresá tu nombre o alias.';
+   const u=users().find(x=>x.role==='alumno'&&(x.name.toLowerCase()===q||(x.email&&x.email.toLowerCase()===q)));
+   if(!u){const a=users().find(x=>x.role==='admin'&&(x.name.toLowerCase()===q||x.email.toLowerCase()===q));return er.textContent=a?'Los profes ingresan desde «Acceso profes».':'No encontramos ese nombre. Tocá Registrarse.'}
+   if(u.pass&&u.pass!==pw){$('#pwf').style.display='flex';$('#pw').focus();return er.textContent=pw?'Contraseña incorrecta.':'Esta cuenta tiene contraseña. Ingresala.'}
+   if(!u.active)return er.textContent='Cuenta suspendida. Consultá en el box.';
+   S.set('session',u.id);st.week=0;st.day=todayIdx();go('home')},
+ staffLogin(){const q=$('#sem').value.trim().toLowerCase(),pw=$('#spw').value,er=$('#er');if(!q||!pw)return er.textContent='Ingresá tu usuario y contraseña.';
+   const nn=x=>x.name.toLowerCase().replace(/^prof\.?\s*/,''),u=users().find(x=>x.role==='admin'&&(x.email.toLowerCase()===q||x.name.toLowerCase()===q||nn(x)===q));
+   if(!u||u.pass!==pw)return er.textContent='Usuario o contraseña incorrectos.';
+   S.set('session',u.id);st.week=0;st.day=todayIdx();go('home')},
+ register(){const n=$('#rn').value.trim(),er=$('#er');if(n.length<2)return er.textContent='Escribí tu nombre o alias (mín. 2 letras).';if(users().some(u=>u.name.toLowerCase()===n.toLowerCase()||(u.email&&u.email.toLowerCase()===n.toLowerCase())))return er.textContent='Ese nombre o alias ya existe. Probá con otro o ingresá desde Iniciar sesión.';const us=users(),u={id:Date.now(),name:n,email:'',phone:'',pass:'',role:'alumno',active:true,photo:''};us.push(u);S.set('users',us);S.set('session',u.id);st.week=0;st.day=todayIdx();go('home')},
+ logout(){localStorage.removeItem('bfx_session');go('login')},
+ bkExport(){try{const b=new Blob([BK.json()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bfocusx-copia-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Copia descargada ✓')}catch{toast('No se pudo crear la copia',1)}},
+ bkImport(){const f=$('#rf');if(f)f.click()},
+ planDay(){const d=weekDates(st.week)[st.day],h=HOURS.find(x=>isOn(d,x));if(h===undefined)return toast('No hay clases activas ese día',1);go('planner',{d,h,all:true})},
+ wk(e){st.week=Math.max(role()==='alumno'?0:-1,Math.min(8,st.week+ +e.v));render()},day(e){st.day=+e.v;render()},
+ book(e){const d=e.d,h=+e.h,k=K(d,h),f=free(k),mine=myBook(S.get('session'),k),w=wodOf(k),c=cfgOf(d,h),past=!canAct(d,h);if(!isOn(d,h))return;
+   const lab=`${DF[pd(d).getDay()]} ${dm(d)} · ${HH(h)} hs · ${esc(teacher(d,h))} · ${c.dur||60} min${c.special?' · '+esc(c.special):''}`;
+   if(mine)return modal(`<h2>Tu reserva confirmada</h2><p style="margin:10px 0">${lab}</p>${w.hasSecret?`<div class="surprise">🎁 Hay una sorpresa preparada para esta clase</div>`:''}<button class="btn p" data-a="wod" data-d="${d}" data-h="${h}">Ver WOD</button>${past?'<p class="mut" style="font-size:13px;margin-top:10px">Ya no se puede cancelar (faltan menos de 15 min).</p>':`<button class="btn d" style="margin-top:8px" data-a="cancel" data-d="${d}" data-h="${h}">Cancelar reserva</button>`}`);
+   if(past)return toast('Las reservas de esta clase ya cerraron',1);
+   const onwl=S.get('wait',[]).find(x=>x.u===S.get('session')&&x.k===k&&['waiting','offered'].includes(x.st));
+   if(f<=0)return modal(`<h2>Clase completa</h2><p style="margin:10px 0">${lab}</p>${onwl?'<p class="or">Ya estás en la lista de espera.</p>':'<button class="btn p" data-a="joinwl" data-d="'+d+'" data-h="'+h+'">Anotarme en lista de espera</button>'}`);
+   modal(`<h2>Confirmar reserva</h2><p style="margin:10px 0">${lab}</p><p class="or" style="margin-bottom:14px">${f<=2?'¡Últimos lugares! ':''}Quedan ${f} cupos</p><button class="btn p" data-a="confirmBook" data-d="${d}" data-h="${h}">Confirmar reserva</button>`)},
+ confirmBook(e){const r=book(S.get('session'),e.d,+e.h);closeModal();r?toast(r,1):toast('Reserva confirmada ✓');render()},
+ cancel(e){const r=cancel(S.get('session'),e.d,+e.h);closeModal();r?toast(r,1):toast('Reserva cancelada');render()},
+ joinwl(e){const w=S.get('wait',[]);w.push({u:S.get('session'),k:K(e.d,+e.h),st:'waiting',ts:Date.now()});S.set('wait',w);closeModal();toast('Anotado en lista de espera');render()},
+ accept(e){const w=S.get('wait',[]),x=w.find(y=>y.u===S.get('session')&&y.k===e.k&&y.st==='offered');if(!x||x.until<Date.now())return toast('La oferta expiró',1);x.st='done';S.set('wait',w);const [d,h]=e.k.split('|');const r=book(S.get('session'),d,+h);toast(r||'Lugar confirmado ✓',!!r);render()},
+ wod(e){go('wod',{d:e.d,h:+e.h})},
+ wodNext(){const nb=nextBooking(S.get('session'));nb?go('wod',{d:nb.d,h:nb.h}):toast('Reservá una clase para ver su WOD',1)},
+ roster(e){go('roster',{d:e.d,h:+e.h})},
+ att(e){const b=bookings(),x=b.find(y=>y.id==e.id);x.att=!x.att;S.set('bookings',b);render()},
+ obs(e){const b=bookings().find(y=>y.id==e.id);modal(`<h2>Observación</h2><div class="field ta" style="margin-top:10px"><textarea id="ot">${esc(b?.obs||'')}</textarea></div><button class="btn p" data-a="saveobs" data-id="${e.id}">Guardar</button>`)},
+ saveobs(e){const b=bookings(),x=b.find(y=>y.id==e.id);if(!x)return;x.obs=$('#ot').value.trim();S.set('bookings',b);closeModal();render()},
+ res(e){const b=bookings().find(y=>y.id==e.id);if(!b)return;modal(`<h2>Resultado de ${esc(uById(b.u)?.name||'')}</h2><div class="field" style="margin-top:10px"><input id="rt" value="${esc(b.res||'')}" placeholder="Ej: 12 rondas + 5 · 8:42 · 60 kg"></div><button class="btn p" data-a="saveres" data-id="${e.id}">Guardar</button>`)},
+ saveres(e){const b=bookings(),x=b.find(y=>y.id==e.id);if(!x)return;x.res=$('#rt').value.trim();S.set('bookings',b);closeModal();render()},
+ plan(e){go('planner',{d:e.d,h:+e.h})},
+ pl(){go('planner',{d:$('#pd').value,h:+$('#ph').value})},
+ addToWod(){const opts=allLib().map(([c,e])=>`<option value="${esc(e)}">${esc(c)} · ${esc(e)}</option>`).join('');
+   modal(`<h2>Agregar ejercicio</h2><label class="l">Bloque</label><div class="field"><select id="xb">${Object.keys(BLOCKS).map(b=>`<option value="${b}" ${b===(st.lastBlock||'wod')?'selected':''}>${BLOCKS[b]}</option>`).join('')}</select></div><label class="l">Ejercicio</label><div class="field"><select id="xe">${opts}</select></div>
+   <div class="grid2"><div class="field"><input id="xs" placeholder="Series"></div><div class="field"><input id="xr" placeholder="Repeticiones"></div><div class="field"><input id="xw" placeholder="Peso (kg)"></div><div class="field"><input id="xt" placeholder="Tiempo"></div><div class="field"><input id="xd" placeholder="Distancia"></div><div class="field"><input id="xrd" placeholder="Rondas"></div></div><div class="field"><input id="xrest" placeholder="Descanso"></div><button class="btn p" data-a="addLine">Agregar al bloque</button>`)},
+ addLine(){const g=id=>$('#'+id).value.trim(),e=g('xe'),sr=g('xs'),rp=g('xr'),w=g('xw');let l='- '+(sr&&rp?`${sr} x ${rp} `:rp?`${rp} `:sr?`${sr} series `:'')+e;
+   if(w)l+=' @ '+(/^\d+([.,]\d+)?$/.test(w)?w+' kg':w);if(g('xt'))l+=' · '+g('xt');if(g('xd'))l+=' · '+g('xd');if(g('xrd'))l+=' · '+g('xrd')+' rondas';if(g('xrest'))l+=' · descanso '+g('xrest');
+   const b=g('xb'),ta=$('#b_'+b);if(!ta)return;ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n':'')+l;st.lastBlock=b;closeModal();toast('Ejercicio agregado ✓')},
+ savewod(){const d=$('#pd').value,h=+$('#ph').value;const blocks={};Object.keys(BLOCKS).forEach(b=>{const v=$('#b_'+b).value.trim();if(v)blocks[b]=v});
+   if(!$('#pt').value.trim())return toast('Poné un nombre al entrenamiento',1);
+   if(!Object.keys(blocks).length)return toast('Cargá al menos un bloque',1);
+   if($('#ps').checked&&!$('#sn').value.trim())return toast('Poné el nombre del ejercicio sorpresa o desactivalo',1);
+   const hasS=$('#ps').checked&&$('#sn').value.trim();const w={title:$('#pt').value.trim(),type:$('#py').value,blocks,rx:$('#prx').value.trim(),scaled:$('#psc').value.trim(),notes:$('#pn').value.trim(),video:$('#pv').value.trim(),hasSecret:!!hasS,by:me().name,at:Date.now()};
+   const targets=$('#pall').checked?HOURS:[h],ws=S.get('wods',{}),sc=S.get('secrets',{});
+   const chg=[];targets.forEach(x=>{const k=K(d,x),nz=o=>JSON.stringify({...o,at:0,by:0}),prev=nz(ws[k]||{});ws[k]={...w,blocks:{...blocks}};if(nz(ws[k])!==prev)chg.push(x);if(hasS)sc[k]={name:$('#sn').value.trim(),detail:$('#sd').value.trim(),priv:$('#sp').value.trim(),safety:$('#ss').value.trim()};else delete sc[k]});
+   if(S.set('wods',ws)&&S.set('secrets',sc)){chg.forEach(x=>notifyBooked(K(d,x),`El coach publicó el WOD de tu clase: ${DS[pd(d).getDay()]} ${dm(d)} · ${HH(x)}.`));toast('WOD guardado ✓');return true}},
+ savetpl(){const n=prompt('Nombre de la plantilla');if(!n)return;const blocks={};Object.keys(BLOCKS).forEach(b=>blocks[b]=$('#b_'+b).value);const t=S.get('templates',[]);t.push({name:n,title:$('#pt').value,type:$('#py').value,blocks});S.set('templates',t);toast('Plantilla guardada');render()},
+ loadtpl(){const t=S.get('templates',[])[+$('#tpl').value];if(!t)return;$('#pt').value=t.title;$('#py').value=t.type;Object.keys(BLOCKS).forEach(b=>$('#b_'+b).value=t.blocks[b]||'')},
+ dupwod(){if(!A.savewod())return;const d=$('#pd').value,h=$('#ph').value,dts=[...new Set([...weekDates(0),...weekDates(1),...weekDates(2),...weekDates(3)])];
+   modal(`<h2>Duplicar WOD</h2><label class="l">Fecha destino</label><div class="field"><select id="dd">${dts.map(x=>`<option value="${x}">${DF[pd(x).getDay()]} ${dm(x)}</option>`).join('')}</select></div><label class="l">Horario</label><div class="field"><select id="dh">${HOURS.map(x=>`<option value="${x}" ${x==h?'selected':''}>${HH(x)}</option>`).join('')}<option value="all">Todos los horarios</option></select></div><button class="btn p" data-a="dupGo" data-f="${d}|${h}">Duplicar</button>`)},
+ dupGo(e){const ws=S.get('wods',{}),sc=S.get('secrets',{}),src=ws[e.f];if(!src)return toast('Primero guardá el WOD',1);const to=$('#dd').value,hv=$('#dh').value;(hv==='all'?HOURS:[+hv]).forEach(h=>{const k=K(to,h);ws[k]={...src,blocks:{...src.blocks}};if(sc[e.f])sc[k]={...sc[e.f]};else delete sc[k]});S.set('wods',ws);S.set('secrets',sc);closeModal();toast('WOD duplicado ✓')},
+ toggleU(e){const u=users(),x=u.find(y=>y.id==e.id);if(!x||x.role!=='alumno')return;x.active=!x.active;S.set('users',u);render()},
+ cat(e){st.p.cat=e.v;render()},lq(){st.p.q=$('#lq').value;const p=st.p;render();const i=$('#lq');i.focus();i.setSelectionRange(i.value.length,i.value.length)},
+ addEx(){modal(`<h2>Nuevo ejercicio</h2><div class="field" style="margin-top:10px"><input id="xn" placeholder="Nombre"></div><div class="field"><select id="xc">${Object.keys(LIB).map(c=>`<option>${c}</option>`).join('')}</select></div><div class="field"><select id="xl"><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></div><button class="btn p" data-a="saveEx">Guardar</button>`)},
+ saveEx(){const n=$('#xn').value.trim();if(!n)return;const c=S.get('custom',[]);c.push({name:n,cat:$('#xc').value,lvl:$('#xl').value});S.set('custom',c);closeModal();render()},
+ teach(e){const c=S.get('cfg',{}),k=K(e.d,+e.h),v=$(`[data-a=teach][data-d="${e.d}"][data-h="${e.h}"]`).value,old=teacher(e.d,+e.h);if(v===old)return;c[k]={...c[k],teacher:v};S.set('cfg',c);notifyBooked(k,`Cambio de profe: ${DS[pd(e.d).getDay()]} ${dm(e.d)} · ${HH(+e.h)} ahora con ${v}.`);toast('Profe actualizado')},
+ onoff(e){const c=S.get('cfg',{}),k=K(e.d,+e.h),was=!c[k]?.off,lab=`${DF[pd(e.d).getDay()]} ${dm(e.d)} · ${HH(+e.h)}`;
+   if(was&&realCount(k)&&!confirm(`Esta clase tiene ${realCount(k)} reserva(s). Si la desactivás se cancelan y se avisa a los alumnos. ¿Continuar?`))return render();
+   c[k]={...c[k],off:was};S.set('cfg',c);
+   if(was)closeSlot(e.d,+e.h);
+   render()},
+ slotEdit(e){const c=cfgOf(e.d,+e.h);modal(`<h2>${HH(+e.h)} · ${DS[pd(e.d).getDay()]} ${dm(e.d)}</h2><label class="l">Duración (minutos)</label><div class="field"><select id="sdur">${[45,60,75,90].map(x=>`<option ${x===(c.dur||60)?'selected':''}>${x}</option>`).join('')}</select></div><label class="l">Clase especial (opcional)</label><div class="field"><input id="sspe" maxlength="40" value="${esc(c.special||'')}" placeholder="Ej: Open Gym, Hero WOD"></div><button class="btn p" data-a="saveSlot" data-d="${e.d}" data-h="${e.h}">Guardar</button>`)},
+ saveSlot(e){const cfg=S.get('cfg',{}),k=K(e.d,+e.h),old=cfg[k]||{},dur=+$('#sdur').value;cfg[k]={...old,dur,special:$('#sspe').value.trim()};S.set('cfg',cfg);if((old.dur||60)!==dur)notifyBooked(k,`Cambio en tu clase de las ${HH(+e.h)} (${dm(e.d)}): ahora dura ${dur} minutos.`);closeModal();render()},
+ dupweek(){const a=weekDates(st.week),b=weekDates(st.week+1);if(!confirm(`Se copia la programación del ${dm(a[0])} al ${dm(b[0])} y se reemplaza lo que haya. ¿Continuar?`))return;const c=S.get('cfg',{}),w=S.get('wods',{}),s=S.get('secrets',{});
+   a.forEach((d,i)=>HOURS.forEach(h=>{const f=K(d,h),t=K(b[i],h);if(c[f])c[t]={...c[f]};else delete c[t];if(w[f])w[t]={...w[f],blocks:{...w[f].blocks}};if(s[f])s[t]={...s[f]}}));
+   S.set('cfg',c);S.set('wods',w);S.set('secrets',s);users().filter(u=>u.role==='alumno'&&u.active).forEach(u=>notif(u.id,`Se abrieron las reservas de la semana del ${dm(b[0])} al ${dm(b[4])}.`));toast('Semana duplicada ✓')},
+ addPR(){modal(`<h2>Nueva marca (PR)</h2><div class="field" style="margin-top:10px"><input id="pe" placeholder="Ejercicio (ej. Back squat)"></div><div class="field"><input id="pv2" placeholder="Marca (ej. 100 kg)"></div><button class="btn p" data-a="savePR">Guardar</button>`)},
+ savePR(){const e=$('#pe').value.trim(),v=$('#pv2').value.trim();if(!e||!v)return;const p=S.get('prs',[]);p.push({u:S.get('session'),ex:e,val:v});S.set('prs',p);closeModal();render()},
+ editProfile(){const u=me();modal(`<h2>Editar perfil</h2><div class="field" style="margin-top:10px"><input id="en" value="${esc(u.name)}" ${u.role==='admin'?'disabled':''}></div><div class="field"><input id="et" value="${esc(u.phone||'')}" placeholder="Teléfono"></div><div class="field"><input id="epw" type="password" placeholder="Contraseña (opcional, mín. 6)"></div><div class="field"><input id="ef" type="file" accept="image/*"></div><button class="btn p" data-a="saveProfile">Guardar</button>`)},
+ saveProfile(){const us=users(),u=us.find(x=>x.id===S.get('session'));const nn=$('#en').value.trim();
+   if(u.role!=='admin'){if(nn.length<2)return toast('Escribí un nombre o alias',1);if(us.some(x=>x.id!==u.id&&x.name.toLowerCase()===nn.toLowerCase()))return toast('Ese nombre ya existe',1);u.name=nn}
+   u.phone=$('#et').value.trim();const np=$('#epw').value;if(np){if(np.length<6)return toast('La contraseña debe tener 6+ caracteres',1);u.pass=np}
+   const f=$('#ef').files[0],fin=()=>{if(S.set('users',us)){closeModal();render()}};
+   if(f)resizeImg(f,d=>{if(d)u.photo=d;else toast('No se pudo leer la imagen',1);fin()});else fin()},
+ delU(e){const x=uById(+e.id);if(!x||x.role!=='alumno'||!confirm('¿Eliminar a '+x.name+'? Se cancelan sus reservas.'))return;S.set('users',users().filter(u=>u.id!==x.id));S.set('wait',S.get('wait',[]).filter(w=>w.u!==x.id));const b=bookings();b.forEach(r=>{if(r.u===x.id&&r.st==='confirmed'){r.st='cancelled';offerNext(r.k)}});S.set('bookings',b);render()},
+ newClient(){modal(`<h2>Nuevo cliente</h2><div class="field" style="margin-top:10px"><input id="cn" placeholder="Nombre o alias"></div><div class="field"><input id="ct" placeholder="Teléfono (opcional)"></div><button class="btn p" data-a="saveClient">Crear cliente</button>`)},
+ saveClient(){const n=$('#cn').value.trim();if(n.length<2)return toast('Escribí un nombre o alias',1);if(users().some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('Ese nombre ya existe',1);const us=users();us.push({id:Date.now(),name:n,email:'',phone:$('#ct').value,pass:'',role:'alumno',active:true});S.set('users',us);closeModal();render()},
+ eye(e){const i=$('#'+(e.t||'pw'));i.type=i.type==='password'?'text':'password'},
+ video(e){const w=wodOf(K(e.d,+e.h));/^https?:\/\//.test(w.video||'')?window.open(w.video,'_blank','noopener'):toast('Todavía no hay videos cargados',1)},
+ pref(e){const all=S.get('pref',{}),u=S.get('session');all[u]=all[u]||{h2:true,m30:true};all[u][e.k]=!all[u][e.k];S.set('pref',all)},
+ perm(){if(!window.Notification)return;Notification.requestPermission().then(()=>render()).catch(()=>{})},
+ demo(){S.set('demo',!S.get('demo',false));render()},
+ flt(e){st.p.f={...(st.p.f||{}),[e.k]:$(`[data-a=flt][data-k="${e.k}"]`).value};render()},
+ resetPw(e){const x=uById(+e.id);if(!x||x.id===S.get('session'))return;const adm=x.role==='admin';if(!confirm(adm?`Restablecer la contraseña de ${x.name} a "coach123"?`:`Quitar la contraseña de ${x.name}? Entrará solo con su nombre o alias.`))return;const us=users(),t=us.find(y=>y.id===x.id);t.pass=adm?'coach123':'';S.set('users',us);toast(adm?'Clave restablecida a coach123':'Contraseña quitada');render()}
+};
+const stack=[];
+function history_back(){const b=stack.pop();b?(st.scr=b.scr,st.p=b.p,render()):go('home')}
+const _go=go;go=function(s,p={}){if(!['splash'].includes(st.scr)&&st.scr!==s&&!['home','classes','history','profile','build','admin','wall'].includes(s))stack.push({scr:st.scr,p:st.p});else if(['home','classes','history','profile','build','admin','wall'].includes(s))stack.length=0;_go(s,p)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||['SELECT','INPUT'].includes(t.tagName)&&t.type!=='checkbox')return;if(t.tagName==='INPUT'&&t.type==='checkbox'&&!['pref','onoff'].includes(t.dataset.a))return;const f=A[t.dataset.a];if(f){if(t.tagName==='INPUT')return;f(t.dataset)}});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(['pref','onoff','pl','teach','loadtpl','demo','flt'].includes(a))A[a](t.dataset)});
+document.addEventListener('input',e=>{if(e.target.dataset.a==='lq')A.lq()});
+window.addEventListener('storage',()=>{if(!$('#modal')&&!['planner','login','register','staffLogin'].includes(st.scr))render()});
+setInterval(()=>{sweep();if(['classes','home'].includes(st.scr)&&!$('#modal'))render()},30000);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){if(st.scr==='login')A.login();else if(st.scr==='register')A.register();else if(st.scr==='staffLogin')A.staffLogin()}});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('change',e=>{if(e.target.id!=='rf'||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(j.app!=='bfocusx'||!j.data||!j.data.bfx_users)throw 0;if(!confirm('Esto reemplaza los datos actuales por los de la copia. ¿Continuar?'))return;const ses=localStorage.getItem('bfx_session');Object.keys(localStorage).filter(k=>k.startsWith('bfx_')).forEach(k=>localStorage.removeItem(k));Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith('bfx_'))localStorage.setItem(k,v)});if(ses)localStorage.setItem('bfx_session',ses);BK.save();toast('Copia restaurada ✓');setTimeout(()=>location.reload(),700)}catch{toast('Ese archivo no es una copia válida',1)}};fr.readAsText(e.target.files[0])});
+(async()=>{try{await Promise.race([BK.init().then(()=>CL.syncAll()),new Promise(r=>setTimeout(r,CL.on()?5000:1500))])}catch{}BK.ready=true;seed();render();CL.start();if(CL.on())CL.syncAll()})();
+</script>
+</body>
+</html>
