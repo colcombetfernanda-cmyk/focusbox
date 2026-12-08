@@ -17,7 +17,7 @@ No requiere instalación, build ni servidor. Si la publicás en un hosting (http
 El fondo de la app es **tu imagen con el logo**, usada sin modificar (`assets/fondo.jpg` es una copia exacta del archivo original):
 
 - **Portada (splash, login, registro y acceso profes):** la imagen ocupa toda la pantalla como fondo, detrás de «TU BOX DE CROSSFIT» y del formulario, con el logo B / FOCUS / X en sus colores y tipografía originales. No se dibuja otro logo encima; abajo se funde con el negro para que se lea el formulario.
-- **Pantallas internas:** se usa la franja superior de la misma imagen (la parte de los atletas, sin el logo) como fondo de la cabecera.
+- **Pantallas internas:** el logo B / FOCUS / X (`assets/logo.png`) aparece arriba en la cabecera de todas las pantallas, sobre la franja de la misma imagen de fondo.
 
 | Archivo | Uso |
 |---|---|
@@ -67,14 +67,19 @@ Los profes tienen la barra **Panel · Cargar WOD · Muro · Clases · Admin**. E
 
 **Coach → panel de hoy:** clases propias del día, lista de inscriptos, asistencia, observaciones, resultados de cada alumno (🏆) y historial de **clases dictadas**.
 
+**Desbloquear WOD por horario:** al cargar un WOD, la casilla **🔓 Desbloquear para los alumnos ahora** decide si queda visible. En **Cargar WOD** cada horario muestra un botón **🔒 Desbloquear / 🔓 Visible**, y arriba están **Desbloquear todo el día** y **Ocultar todo el día**. También se puede desde la pantalla de la clase (lista de inscriptos). Los WOD cargados antes de esta función quedan visibles.
+
+**Bloquear a un alumno en particular:** en *Admin → Gestionar Usuarios* tocá el nombre del alumno para abrir su **perfil** y usá **🔒 Bloquear a este alumno** (o **🔓 Desbloquear**). En la lista también hay un acceso rápido por alumno y los botones **Desbloquear a todos / Bloquear a todos**. Con la nube conectada, un alumno bloqueado ni siquiera descarga los WOD.
+
 **Admin:** usuarios (alta, suspensión, baja y quitar contraseña de alumnos), biblioteca con filtros (nivel, equipamiento, grupo muscular, movimiento) y ejercicios personalizados, horarios (activar o desactivar, profe, duración de 45 a 90 minutos, clase especial, duplicar semana), métricas y estadísticas con evolución de 4 semanas.
 
 ## Alumno
 
 - Calendario lunes a viernes de 08:00 a 21:00 con profe, cupos y estado (cupos, últimos lugares, completo, cerrada, tu reserva).
-- Reserva y cancelación hasta **15 minutos antes**. Cupo máximo de **10**. No se puede reservar dos veces el mismo horario ni una clase que ya cerró.
+- Reserva y cancelación hasta **15 minutos antes**. Cupo máximo de **13 personas por turno**. No se puede reservar dos veces el mismo horario ni una clase que ya cerró.
 - **Lista de espera:** si se libera un lugar, se ofrece al siguiente con 10 minutos para confirmar; si no confirma, pasa al siguiente.
-- WOD de las clases reservadas, historial, marcas personales (PR), estadísticas y resultados cargados por el profe.
+- **Visibilidad de los WOD controlada por los profes:** el alumno ve el WOD de una clase solo cuando el profe **desbloquea ese horario**. Mientras esté oculto ve «Por publicar» y no recibe avisos. Al desbloquear le llega un aviso. Un profe también puede **bloquear a un alumno en particular** y ese alumno no ve ningún WOD.
+- WOD de las clases reservadas (si tiene el acceso habilitado), historial, marcas personales (PR), estadísticas y resultados cargados por el profe.
 - Avisos dentro de la app: reserva, cancelación, lugar liberado, recordatorios (2 h y 30 min antes, configurables), WOD publicado, cambio de profe o de duración, clase cancelada por el box y apertura de nuevas semanas.
 - Perfil editable con foto opcional (se achica automáticamente) y contraseña opcional.
 
@@ -116,7 +121,7 @@ Cada sincronización tarda 1 a 3 segundos y Google limita las ejecuciones diaria
 - **La seguridad no es real.** Los permisos, incluido el del ejercicio sorpresa, se aplican en el navegador y se pueden saltear con las herramientas del desarrollador. Las contraseñas se guardan en texto plano. Sirve para una demo, no para producción.
 - **Cualquiera puede entrar como otro alumno** si conoce su alias, porque los alumnos no usan contraseña.
 - **Los avisos solo funcionan con la app abierta.** No hay notificaciones push con la app cerrada; si el navegador lo permite, se muestran avisos del sistema mientras la app está abierta en segundo plano.
-- **Cupos reales:** al iniciar todos los horarios tienen 10 lugares libres. En *Admin* hay un interruptor **Datos de ejemplo** que simula ocupación para ver los estados "últimos lugares" y "completo".
+- **Cupos reales:** al iniciar todos los horarios tienen 13 lugares libres. En *Admin* hay un interruptor **Datos de ejemplo** que simula ocupación para ver los estados "últimos lugares" y "completo".
 - **Clasificación de la biblioteca:** nivel, equipamiento, grupo muscular y movimiento se asignan automáticamente según el nombre del ejercicio. No hay filtro por duración estimada.
 - **Sin app nativa:** funciona en el navegador y se puede instalar como app web; no hay builds para Google Play ni App Store.
 
