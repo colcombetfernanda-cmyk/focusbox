@@ -30,6 +30,8 @@ El fondo de la app es **tu imagen con el logo**, usada sin modificar (`assets/fo
 
 Para mejor calidad, reemplazá `hero.jpg` y `perfil.jpg` por las fotos originales con el mismo nombre.
 
+> **Imágenes incluidas:** el `index.html` lleva el fondo, el logo y las fotos **incrustados**, así que los logos se ven en Android e iPhone aunque abras o subas solo ese archivo. La carpeta `assets/` queda como respaldo y para los íconos de instalación.
+
 ## Cuentas de prueba
 
 | Rol | Cómo entra | Usuario |
@@ -106,6 +108,12 @@ Si preferís no usar Supabase, la base puede ser una planilla de Google:
 5. Publicá la carpeta en un hosting y compartí el link.
 
 Cada sincronización tarda 1 a 3 segundos y Google limita las ejecuciones diarias: alcanza para un box chico o mediano. Si cambiás el código del script, tenés que crear una **nueva implementación** para que se aplique.
+
+## Instalar como app / generar el APK
+
+- **Sin APK (lo más simple):** abrí el link de la app en Chrome (Android) → ⋮ → **Instalar app**. En iPhone: Safari → Compartir → **Agregar a pantalla de inicio**. Queda con su ícono y se abre a pantalla completa.
+- **Para tener un archivo APK:** publicá la app (GitHub Pages) con la carpeta `assets` incluida, entrá a [pwabuilder.com](https://www.pwabuilder.com), pegá el link, elegí **Android → Download** y bajá el paquete con el APK firmado. Es gratis. Para subirla a Google Play hace falta una cuenta de desarrollador de Google (pago único).
+- El APK es una envoltura de la app web: se actualiza cuando actualizás los archivos publicados.
 
 ## Datos guardados
 
