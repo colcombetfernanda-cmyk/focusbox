@@ -97,6 +97,8 @@ Con la nube conectada, **el WOD que carga un profe aparece en la cuenta de los a
 
 En **Admin → Nube** se ve si está *Conectada ✓*. Las pantallas se actualizan solas cada 12 segundos. Si se corta internet, la app sigue funcionando en el dispositivo y sincroniza al volver. Si dos personas cambian cosas distintas a la vez (dos reservas, dos profes cargando WODs distintos), la app combina los cambios sin pisarlos.
 
+> **Importante para iPhone y Android:** sin la nube configurada, cada celular guarda sus datos **solo en ese celular**. Los WOD que carga un profe no llegan a los alumnos y, en iPhone, Safari puede borrar los datos del sitio si no se usa durante una semana. Con la nube conectada (Google Sheets o Supabase) los WOD se guardan en un solo lugar y se ven en todos los dispositivos. En **Admin → Nube → Probar conexión** se verifica; y si falta configurarla, el Panel de profes muestra el aviso «⚠️ Nube sin configurar».
+
 ### Alternativa: Google Sheets (Apps Script)
 
 Si preferís no usar Supabase, la base puede ser una planilla de Google:
